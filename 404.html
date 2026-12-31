@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>404 · 这一页还在工坊的炉子里 · Atelier-Official</title>
+<meta name="robots" content="noindex" />
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+<style>
+  :root {
+    --bg: #0b0706;
+    --text: #f8efdf;
+    --muted: #cbb08f;
+    --faint: #93755c;
+    --gold: #e8c37a;
+    --crimson: #d2553b;
+    --line: rgba(232, 195, 122, 0.22);
+    --serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
+    --mono: "Courier New", Consolas, ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    display: grid;
+    place-items: center;
+    padding: 28px;
+    color: var(--text);
+    background:
+      radial-gradient(ellipse 70% 55% at 78% 8%, rgba(205, 96, 45, 0.24), transparent 62%),
+      radial-gradient(ellipse 65% 55% at 0 55%, rgba(122, 31, 23, 0.34), transparent 68%),
+      var(--bg);
+    font-family: "Noto Sans SC", "Microsoft YaHei", "PingFang SC", sans-serif;
+  }
+  .card {
+    position: relative;
+    width: min(680px, 100%);
+    padding: 54px 42px 46px;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: linear-gradient(155deg, rgba(38, 21, 16, 0.86), rgba(20, 11, 9, 0.92));
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+    text-align: center;
+    overflow: hidden;
+  }
+  .card::before {
+    content: "404";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -54%);
+    color: var(--text);
+    font-family: var(--serif);
+    font-size: clamp(10rem, 32vw, 18rem);
+    font-weight: 900;
+    line-height: 1;
+    opacity: 0.04;
+    pointer-events: none;
+  }
+  .crest { width: 72px; height: 72px; margin: 0 auto 22px; color: var(--gold); position: relative; }
+  .kicker { margin: 0 0 12px; color: var(--gold); font-family: var(--mono); font-size: 11px; letter-spacing: 0.22em; position: relative; }
+  h1 { margin: 0 0 14px; font-family: var(--serif); font-size: clamp(1.8rem, 5vw, 2.8rem); line-height: 1.3; font-weight: 900; position: relative; }
+  p { margin: 0 auto 28px; max-width: 28em; color: var(--muted); font-size: 14.5px; line-height: 1.9; position: relative; }
+  .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; position: relative; }
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 22px;
+    border-radius: 999px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    border: 1px solid transparent;
+    transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+  }
+  a:hover { transform: translateY(-2px); }
+  .primary { background: linear-gradient(135deg, #f4d492, #d9a24e); color: #21100c; }
+  .ghost { border-color: rgba(232, 195, 122, 0.48); color: var(--text); }
+  .ghost:hover { border-color: var(--gold); background: rgba(232, 195, 122, 0.08); }
+  .foot { margin: 26px 0 0; color: var(--faint); font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em; position: relative; }
+</style>
+</head>
+<body>
+  <main class="card">
+    <svg class="crest" viewBox="0 0 64 64" aria-hidden="true">
+      <path d="M32 51 10.5 39.8A24.5 24.5 0 0 1 53.5 39.8Z" fill="currentColor" fill-opacity=".16" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+      <path d="M32 51 16 34.5M32 51 21.6 29.4M32 51 28.4 26.6M32 51 35.6 26.6M32 51 42.4 29.4M32 51 48 34.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      <circle cx="32" cy="51" r="3" fill="currentColor"/>
+      <path d="M32 10l3.2 4.3L32 18.6 28.8 14.3Z" fill="currentColor"/>
+    </svg>
+    <p class="kicker">✦ LOST PAGE · ERROR 404 ✦</p>
+    <h1>这一页，还在工坊的炉子里。</h1>
+    <p>你要找的卷宗可能被移走了、改名了，或者还没被锻造出来。先回卷首，从五域星图重新出发吧。</p>
+    <div class="actions">
+      <a class="primary" href="/">回到工坊卷首</a>
+      <a class="ghost" href="https://github.com/orgs/Atelier-Official/discussions" target="_blank" rel="noopener noreferrer">去工坊社区问问</a>
+    </div>
+    <p class="foot">ATELIER-OFFICIAL · 异世界工坊</p>
+  </main>
+</body>
+</html>
