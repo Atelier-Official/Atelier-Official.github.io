@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Atelier-Official 组织头像：折扇徽记">
+  <defs>
+    <radialGradient id="bgA" cx="0.5" cy="0.42" r="0.72">
+      <stop offset="0" stop-color="#3a1812"/>
+      <stop offset="0.6" stop-color="#24110e"/>
+      <stop offset="1" stop-color="#130a08"/>
+    </radialGradient>
+    <radialGradient id="glowA" cx="0.5" cy="0.45" r="0.5">
+      <stop offset="0" stop-color="#f2a65e" stop-opacity="0.38"/>
+      <stop offset="1" stop-color="#f2a65e" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="medalA" cx="0.5" cy="0.45" r="0.62">
+      <stop offset="0" stop-color="#5a2418"/>
+      <stop offset="0.75" stop-color="#2a120e"/>
+      <stop offset="1" stop-color="#190b09"/>
+    </radialGradient>
+    <linearGradient id="goldA" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff2c8"/>
+      <stop offset="0.45" stop-color="#edc77f"/>
+      <stop offset="1" stop-color="#b9823b"/>
+    </linearGradient>
+    <linearGradient id="fanA" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f9e6ba"/>
+      <stop offset="0.55" stop-color="#e9b56f"/>
+      <stop offset="1" stop-color="#b8422e"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="512" height="512" fill="url(#bgA)"/>
+  <circle cx="256" cy="246" r="230" fill="url(#glowA)"/>
+  <circle cx="256" cy="256" r="224" fill="none" stroke="#e8c37a" stroke-opacity="0.28" stroke-width="2" stroke-dasharray="2 10"/>
+  <circle cx="256" cy="256" r="206" fill="none" stroke="url(#goldA)" stroke-opacity="0.55" stroke-width="1.5"/>
+
+  <g transform="translate(256 256) scale(1.78) translate(-188 -170)">
+    <circle cx="188" cy="170" r="96" fill="url(#medalA)"/>
+    <circle cx="188" cy="170" r="80" fill="none" stroke="#e8c37a" stroke-opacity="0.2" stroke-width="1" stroke-dasharray="3 5"/>
+    <path d="M188 236 L115.3 194 A84 84 0 0 1 260.7 194 Z" fill="url(#fanA)"/>
+    <path d="M188 236 L128.6 176.6 M188 236 L146 163.3 M188 236 L166.3 154.9 M188 236 L188 152 M188 236 L209.7 154.9 M188 236 L230 163.3 M188 236 L247.4 176.6" stroke="#4a1711" stroke-opacity="0.55" stroke-width="1.4"/>
+    <path d="M149.9 214 A44 44 0 0 1 226.1 214" fill="none" stroke="#7a2118" stroke-opacity="0.5" stroke-width="1.4"/>
+    <circle cx="188" cy="236" r="7" fill="#f3d08a" stroke="#8c2a1e" stroke-width="1.5"/>
+    <path d="M188 243 v9" stroke="#e8c37a" stroke-width="2"/>
+    <circle cx="188" cy="255" r="3.5" fill="#d2553b" stroke="#e8c37a" stroke-width="1"/>
+    <circle cx="188" cy="170" r="96" fill="none" stroke="url(#goldA)" stroke-width="4"/>
+    <circle cx="188" cy="170" r="89" fill="none" stroke="#fff5dd" stroke-opacity="0.14" stroke-width="1"/>
+    <path d="M188 44 l8 9 -8 9 -8 -9 z" fill="#e8c37a"/>
+    <path d="M188 278 l6 7 -6 7 -6 -7 z" fill="#e8c37a" opacity="0.85"/>
+  </g>
+
+  <g fill="#f6dc9e">
+    <circle cx="86" cy="92" r="2.4" opacity="0.55"/>
+    <circle cx="428" cy="112" r="2" opacity="0.4"/>
+    <circle cx="400" cy="424" r="2.4" opacity="0.5"/>
+    <circle cx="102" cy="410" r="2" opacity="0.35"/>
+    <circle cx="440" cy="262" r="1.8" opacity="0.4"/>
+    <circle cx="66" cy="274" r="1.8" opacity="0.35"/>
+  </g>
+</svg>
