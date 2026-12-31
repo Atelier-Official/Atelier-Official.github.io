@@ -1,0 +1,1810 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="obsidian">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Atelier-Official · 异世界工坊</title>
+<meta name="description" content="Atelier-Official（异世界工坊）是 Kaesong-Nan 的 Minecraft 服务端工作室，专注服务端玩法系统、核心框架与技能特效。" />
+<meta name="theme-color" content="#0b0706" />
+<meta property="og:title" content="Atelier-Official · 异世界工坊" />
+<meta property="og:description" content="把中二幻想，写成能跑的玩法系统。五域原创项目、工坊社区与工坊信条，尽在异世界工坊。" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://atelier-official.github.io/" />
+<meta property="og:image" content="https://avatars.githubusercontent.com/u/376120392?s=512&amp;v=4" />
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+<link rel="apple-touch-icon" href="https://avatars.githubusercontent.com/u/376120392?s=180&amp;v=4" />
+<link rel="preconnect" href="https://miaoda.feishu.cn" crossorigin />
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" />
+<script>
+(function () {
+  var root = document.documentElement;
+  root.classList.add('js');
+  try {
+    var saved = localStorage.getItem('atelier-theme');
+    if (saved === 'paper' || saved === 'obsidian') root.setAttribute('data-theme', saved);
+  } catch (e) {}
+})();
+</script>
+<style>
+/* ===== Design tokens ===== */
+:root {
+  --font-serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
+  --font-sans: "Noto Sans SC", "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif;
+  --font-mono: "Courier New", Consolas, ui-monospace, SFMono-Regular, monospace;
+
+  --bg: #0b0706;
+  --bg-soft: #110a08;
+  --surface: rgba(27, 15, 12, 0.82);
+  --surface-solid: #1a0e0b;
+  --surface-2: #24130f;
+  --text: #f8efdf;
+  --muted: #cbb08f;
+  --faint: #93755c;
+  --gold: #e8c37a;
+  --gold-soft: rgba(232, 195, 122, 0.11);
+  --crimson: #d2553b;
+  --crimson-deep: #7a1f17;
+  --line: rgba(232, 195, 122, 0.18);
+  --line-strong: rgba(232, 195, 122, 0.48);
+  --header-bg: rgba(12, 8, 7, 0.78);
+  --shadow: 0 24px 70px rgba(0, 0, 0, 0.46);
+  --glow-warm: rgba(205, 96, 45, 0.22);
+  --glow-crimson: rgba(122, 31, 23, 0.32);
+  --dot-color: rgba(232, 195, 122, 0.22);
+  --title-grad: linear-gradient(180deg, #fff4d2 0%, #eccb86 44%, #b67d38 100%);
+  --btn-bg: linear-gradient(135deg, #f4d492, #d9a24e);
+  --btn-text: #21100c;
+  --btn-ghost-bg: rgba(232, 195, 122, 0.04);
+  --card-bg: linear-gradient(155deg, rgba(38, 21, 16, 0.86), rgba(20, 11, 9, 0.9));
+  --card-border: rgba(232, 195, 122, 0.2);
+  --seal: #c94a36;
+  --selection: rgba(210, 85, 59, 0.45);
+}
+
+[data-theme="paper"] {
+  --bg: #f2e6d1;
+  --bg-soft: #efe1c9;
+  --surface: rgba(255, 249, 238, 0.84);
+  --surface-solid: #fff8ea;
+  --surface-2: #f3e4cd;
+  --text: #2a1712;
+  --muted: #6e5040;
+  --faint: #987860;
+  --gold: #9c6a26;
+  --gold-soft: rgba(156, 106, 38, 0.1);
+  --crimson: #b33a2a;
+  --crimson-deep: #7a1f17;
+  --line: rgba(110, 68, 34, 0.18);
+  --line-strong: rgba(134, 79, 31, 0.46);
+  --header-bg: rgba(246, 236, 218, 0.84);
+  --shadow: 0 24px 60px rgba(93, 51, 24, 0.14);
+  --glow-warm: rgba(214, 150, 85, 0.27);
+  --glow-crimson: rgba(177, 75, 45, 0.12);
+  --dot-color: rgba(120, 72, 34, 0.2);
+  --title-grad: linear-gradient(180deg, #7a1f17 0%, #b13c29 48%, #8e5a1d 100%);
+  --btn-bg: linear-gradient(135deg, #8f2e20, #b44732);
+  --btn-text: #fff6e5;
+  --btn-ghost-bg: rgba(122, 48, 26, 0.04);
+  --card-bg: linear-gradient(155deg, rgba(255, 250, 241, 0.94), rgba(246, 233, 213, 0.9));
+  --card-border: rgba(126, 78, 38, 0.23);
+  --seal: #b43d2b;
+  --selection: rgba(179, 58, 42, 0.25);
+}
+
+/* ===== Base ===== */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.75;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  transition: background-color 0.45s ease, color 0.45s ease;
+}
+::selection { background: var(--selection); color: var(--text); }
+a { color: inherit; }
+img, svg { display: block; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; border-radius: 4px; }
+[hidden] { display: none !important; }
+
+.svg-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+/* ===== Atmosphere ===== */
+.atmosphere {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 80% 58% at 82% 0%, var(--glow-warm) 0%, transparent 62%),
+    radial-gradient(ellipse 65% 55% at 0% 32%, var(--glow-crimson) 0%, transparent 68%),
+    var(--bg);
+  transition: background 0.45s ease;
+}
+.atmosphere::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(var(--dot-color) 1px, transparent 1.4px);
+  background-size: 38px 38px;
+  -webkit-mask-image: radial-gradient(ellipse 80% 65% at 50% 38%, #000 0%, transparent 78%);
+  mask-image: radial-gradient(ellipse 80% 65% at 50% 38%, #000 0%, transparent 78%);
+  opacity: 0.55;
+}
+.embers {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.ember {
+  position: absolute;
+  bottom: -14px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 8px var(--gold);
+  opacity: 0;
+  animation: emberRise linear infinite;
+}
+@keyframes emberRise {
+  0% { transform: translate3d(0, 0, 0) scale(0.6); opacity: 0; }
+  12% { opacity: 0.7; }
+  80% { opacity: 0.3; }
+  100% { transform: translate3d(var(--drift, 20px), -105vh, 0) scale(1); opacity: 0; }
+}
+.cursor-glow {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 520px;
+  height: 520px;
+  margin: -260px 0 0 -260px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(232, 195, 122, 0.1), rgba(210, 85, 59, 0.05) 36%, transparent 68%);
+  z-index: 0;
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform;
+  mix-blend-mode: screen;
+  transition: opacity 0.5s ease;
+}
+.cursor-glow.is-on { opacity: 1; }
+[data-theme="paper"] .cursor-glow {
+  mix-blend-mode: multiply;
+  background: radial-gradient(circle, rgba(210, 150, 85, 0.18), transparent 66%);
+}
+
+/* ===== Header ===== */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  border-bottom: 1px solid transparent;
+  transition: background-color 0.3s ease, border-color 0.3s ease, backdrop-filter 0.3s ease;
+}
+.site-header.is-scrolled,
+.site-header.nav-open {
+  background: var(--header-bg);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
+  border-bottom-color: var(--line);
+}
+.nav-shell {
+  width: min(1240px, 100% - 56px);
+  height: 76px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+.brand-mark {
+  width: 38px;
+  height: 38px;
+  color: var(--gold);
+  filter: drop-shadow(0 0 12px rgba(232, 195, 122, 0.25));
+}
+.brand-text { display: flex; flex-direction: column; line-height: 1.15; }
+.brand-text strong {
+  font-family: var(--font-serif);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+.brand-text small {
+  margin-top: 4px;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.18em;
+  color: var(--faint);
+}
+.nav-links { display: flex; align-items: center; gap: 4px; }
+.nav-link {
+  position: relative;
+  padding: 8px 14px;
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 13.5px;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  transition: color 0.25s ease, background-color 0.25s ease;
+}
+.nav-link:hover { color: var(--text); background: var(--gold-soft); }
+.nav-link.is-current { color: var(--text); background: var(--gold-soft); }
+.nav-link.is-current::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 2px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--crimson);
+  transform: translateX(-50%);
+  box-shadow: 0 0 8px var(--crimson);
+}
+.nav-actions { display: flex; align-items: center; gap: 9px; flex-shrink: 0; }
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--btn-ghost-bg);
+  color: var(--muted);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: border-color 0.25s ease, color 0.25s ease, background-color 0.25s ease;
+}
+.theme-toggle:hover { color: var(--text); border-color: var(--line-strong); background: var(--gold-soft); }
+.lamp {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fff1c9, var(--gold) 55%, var(--crimson));
+  box-shadow: 0 0 12px var(--gold);
+}
+.nav-github {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  color: var(--text);
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  background: var(--btn-ghost-bg);
+  transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+.nav-github:hover { background: var(--gold-soft); border-color: var(--gold); transform: translateY(-1px); }
+.nav-github svg { width: 16px; height: 16px; }
+.nav-toggle {
+  display: none;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--btn-ghost-bg);
+  cursor: pointer;
+  position: relative;
+}
+.nav-toggle span {
+  position: absolute;
+  left: 11px;
+  width: 14px;
+  height: 1.5px;
+  background: var(--text);
+  border-radius: 2px;
+  transition: transform 0.25s ease, top 0.25s ease;
+}
+.nav-toggle span:first-child { top: 15px; }
+.nav-toggle span:last-child { top: 21px; }
+.site-header.nav-open .nav-toggle span:first-child { top: 18px; transform: rotate(45deg); }
+.site-header.nav-open .nav-toggle span:last-child { top: 18px; transform: rotate(-45deg); }
+
+/* ===== Shared ===== */
+main, .site-footer { position: relative; z-index: 1; }
+.shell { width: min(1240px, 100% - 56px); margin: 0 auto; }
+.section { position: relative; padding: 112px 0; }
+.section-head { max-width: 760px; margin-bottom: 52px; }
+.section-kicker {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0 0 14px;
+  color: var(--gold);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+.section-kicker::after { content: ""; width: 64px; height: 1px; background: var(--line-strong); }
+.section-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(2.2rem, 4.2vw, 3.5rem);
+  font-weight: 900;
+  line-height: 1.18;
+  letter-spacing: 0.02em;
+}
+.section-title em { font-style: normal; color: var(--gold); }
+.section-desc { margin: 16px 0 0; color: var(--muted); font-size: 15.5px; line-height: 1.9; max-width: 44em; }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 13px 22px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+}
+.btn svg { width: 16px; height: 16px; flex-shrink: 0; }
+.btn-primary {
+  background: var(--btn-bg);
+  color: var(--btn-text);
+  box-shadow: 0 10px 28px rgba(206, 140, 64, 0.22);
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 16px 36px rgba(206, 140, 64, 0.32); }
+.btn-ghost { background: var(--btn-ghost-bg); border-color: var(--line-strong); color: var(--text); }
+.btn-ghost:hover { border-color: var(--gold); background: var(--gold-soft); transform: translateY(-2px); }
+
+.js .reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: var(--delay, 0ms);
+}
+.js .reveal.is-visible { opacity: 1; transform: none; }
+
+/* ===== Hero ===== */
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  padding: 128px 0 84px;
+  overflow: hidden;
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 170px;
+  background: linear-gradient(to bottom, transparent, var(--bg));
+  pointer-events: none;
+  z-index: 1;
+}
+.hero-vertical {
+  position: absolute;
+  top: 110px;
+  right: 1.5vw;
+  z-index: 0;
+  writing-mode: vertical-rl;
+  font-family: var(--font-serif);
+  font-size: clamp(4rem, 9vw, 8rem);
+  font-weight: 900;
+  letter-spacing: 0.18em;
+  color: var(--text);
+  opacity: 0.028;
+  pointer-events: none;
+  user-select: none;
+}
+.hero-inner {
+  position: relative;
+  z-index: 2;
+  width: min(1240px, 100% - 56px);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.06fr) minmax(360px, 0.94fr);
+  gap: 40px;
+  align-items: center;
+}
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 24px;
+  color: var(--gold);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+.eyebrow::before { content: ""; width: 36px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold)); }
+.eyebrow .star { color: var(--crimson); font-size: 12px; text-shadow: 0 0 12px var(--crimson); }
+.hero-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(3.9rem, 7.5vw, 7rem);
+  font-weight: 900;
+  line-height: 0.88;
+  letter-spacing: 0.035em;
+}
+.hero-title .line {
+  display: block;
+  width: max-content;
+  max-width: 100%;
+  background: var(--title-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 10px 30px rgba(210, 144, 66, 0.14));
+}
+.hero-title .line-b { margin-left: clamp(0px, 2.4vw, 38px); }
+.hero-cn {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin: 26px 0 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.35rem, 2.3vw, 2rem);
+  font-weight: 700;
+  letter-spacing: 0.36em;
+  color: var(--text);
+}
+.hero-cn::after { content: ""; flex: 1; max-width: 170px; height: 1px; background: linear-gradient(90deg, var(--line-strong), transparent); }
+.hero-lead {
+  margin: 24px 0 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.06rem, 1.5vw, 1.3rem);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--gold);
+}
+.hero-desc { max-width: 33em; margin: 14px 0 0; color: var(--muted); font-size: 15.5px; line-height: 1.9; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 34px; }
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  margin-top: 36px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+  color: var(--faint);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.hero-meta span { display: inline-flex; align-items: center; gap: 8px; }
+.hero-meta span::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--crimson); box-shadow: 0 0 10px var(--crimson); }
+.hero-stage {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+  aspect-ratio: 1 / 1;
+  justify-self: end;
+  perspective: 1000px;
+}
+.emblem-wrap {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.3s ease-out;
+  will-change: transform;
+}
+.emblem-glow {
+  position: absolute;
+  width: 72%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(210, 85, 59, 0.42), rgba(232, 195, 122, 0.14) 44%, transparent 70%);
+  filter: blur(16px);
+  animation: breathe 7s ease-in-out infinite;
+}
+.emblem { width: 90%; height: auto; overflow: visible; filter: drop-shadow(0 28px 44px rgba(0, 0, 0, 0.36)); }
+[data-theme="paper"] .emblem { filter: drop-shadow(0 24px 36px rgba(93, 51, 24, 0.18)); }
+.emblem .ring-line { fill: none; stroke: var(--gold); }
+.emblem .ring-soft { fill: none; stroke: var(--line-strong); }
+.emblem .emblem-ring-text {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 2.6px;
+  fill: var(--gold);
+  opacity: 0.85;
+}
+.emblem-rotor { transform-origin: 280px 280px; animation: spin 96s linear infinite; }
+.emblem-rotor.rev { animation: spinRev 74s linear infinite; }
+.emblem-pulse { transform-origin: 280px 272px; animation: breathe 6s ease-in-out infinite; }
+.petal { transform-box: fill-box; transform-origin: center; animation: petalDrift 7s ease-in-out infinite; }
+.petal.p2 { animation-duration: 8.6s; animation-delay: 0.8s; }
+.petal.p3 { animation-duration: 7.6s; animation-delay: 1.5s; }
+.petal.p4 { animation-duration: 9s; animation-delay: 0.4s; }
+.petal.p5 { animation-duration: 6.8s; animation-delay: 2s; }
+.petal.p6 { animation-duration: 8s; animation-delay: 1.1s; }
+.twinkle { animation: twinkle 3.2s ease-in-out infinite; }
+.twinkle.t2 { animation-delay: 0.9s; }
+.twinkle.t3 { animation-delay: 1.7s; }
+.twinkle.t4 { animation-delay: 2.4s; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes spinRev { to { transform: rotate(-360deg); } }
+@keyframes breathe { 0%, 100% { opacity: 0.72; transform: scale(1); } 50% { opacity: 1; transform: scale(1.035); } }
+@keyframes petalDrift { 0%, 100% { transform: translate(0, 0) rotate(0deg); } 50% { transform: translate(6px, -12px) rotate(13deg); } }
+@keyframes twinkle { 0%, 100% { opacity: 0.22; } 50% { opacity: 1; } }
+.hero-scroll {
+  position: absolute;
+  left: 50%;
+  bottom: 26px;
+  z-index: 2;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--faint);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+.hero-scroll:hover { color: var(--gold); }
+.hero-scroll span { display: inline-block; animation: bob 2.4s ease-in-out infinite; }
+@keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
+
+/* ===== About ===== */
+.about-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 56px; align-items: center; }
+.about-copy .lead {
+  margin: 0 0 22px;
+  font-family: var(--font-serif);
+  font-size: clamp(1.32rem, 2.15vw, 1.8rem);
+  font-weight: 600;
+  line-height: 1.65;
+  color: var(--text);
+}
+.about-copy .lead mark {
+  background: linear-gradient(transparent 64%, var(--gold-soft) 64%);
+  color: var(--gold);
+  padding: 0 0.12em;
+}
+.about-copy p { margin: 0 0 16px; color: var(--muted); font-size: 15.5px; line-height: 1.95; }
+.about-pillars { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+.pillar {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--btn-ghost-bg);
+  color: var(--muted);
+  font-size: 12.5px;
+  letter-spacing: 0.04em;
+}
+.pillar::before { content: "✦"; color: var(--gold); font-size: 10px; }
+.dossier {
+  position: relative;
+  padding: 28px 28px 26px;
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  background: var(--card-bg);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+[data-theme="paper"] .dossier { background: var(--surface-solid); }
+.dossier::before { content: ""; position: absolute; inset: 8px; border: 1px solid var(--line); border-radius: 6px; pointer-events: none; opacity: 0.7; }
+.dossier::after {
+  content: "";
+  position: absolute;
+  top: -80px;
+  right: -80px;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--glow-warm), transparent 68%);
+  pointer-events: none;
+}
+.dossier-top {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 14px;
+  margin-bottom: 6px;
+  border-bottom: 1px solid var(--line);
+  color: var(--faint);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+}
+.dossier dl { position: relative; z-index: 1; margin: 0; }
+.dossier dl div {
+  display: grid;
+  grid-template-columns: 78px minmax(0, 1fr);
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px dashed var(--line);
+}
+.dossier dl div:last-child { border-bottom: 0; }
+.dossier dt { color: var(--faint); font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.12em; padding-top: 2px; }
+.dossier dd { margin: 0; color: var(--text); font-size: 14px; line-height: 1.65; }
+.dossier dd a { color: var(--gold); text-decoration: none; border-bottom: 1px solid var(--line-strong); }
+.dossier dd a:hover { border-color: var(--gold); }
+.status-live { display: inline-flex; align-items: center; gap: 8px; }
+.status-live::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #65b89a; box-shadow: 0 0 10px rgba(101, 184, 154, 0.8); }
+.dossier .seal {
+  position: absolute;
+  right: 22px;
+  bottom: 18px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 62px;
+  border: 2px solid var(--seal);
+  border-radius: 5px;
+  color: var(--seal);
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: 0.05em;
+  transform: rotate(-6deg);
+  opacity: 0.82;
+  box-shadow: inset 0 0 0 2px var(--bg), inset 0 0 0 3px var(--seal);
+}
+
+/* ===== Projects ===== */
+.projects { overflow: hidden; }
+.forge { display: grid; grid-template-columns: 264px minmax(0, 1fr); gap: 34px; align-items: start; }
+.forge-rail { position: relative; display: flex; flex-direction: column; gap: 8px; padding-left: 20px; }
+.forge-rail::before { content: ""; position: absolute; left: 5px; top: 18px; bottom: 18px; width: 1px; background: linear-gradient(180deg, transparent, var(--line-strong), transparent); }
+.forge-tab {
+  position: relative;
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr);
+  grid-template-areas: "idx name" "idx cn";
+  gap: 0 12px;
+  width: 100%;
+  padding: 13px 16px 13px 18px;
+  border: 1px solid transparent;
+  border-radius: 13px;
+  background: transparent;
+  color: var(--muted);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+.forge-tab::before {
+  content: "";
+  position: absolute;
+  left: -19px;
+  top: 50%;
+  width: 9px;
+  height: 9px;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  background: var(--bg);
+  transform: translateY(-50%);
+  transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.forge-tab .idx { grid-area: idx; align-self: center; color: var(--faint); font-family: var(--font-serif); font-size: 19px; transition: color 0.25s ease; }
+.forge-tab .name { grid-area: name; color: var(--text); font-family: var(--font-serif); font-size: 18px; font-weight: 700; letter-spacing: 0.04em; }
+.forge-tab .cn { grid-area: cn; color: var(--faint); font-size: 12px; letter-spacing: 0.16em; }
+.forge-tab:hover { border-color: var(--line); background: var(--gold-soft); }
+.forge-tab[aria-selected="true"] { border-color: var(--line-strong); background: var(--card-bg); box-shadow: var(--shadow); }
+.forge-tab[aria-selected="true"]::before {
+  background: var(--project-accent);
+  border-color: var(--project-accent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--project-accent) 22%, transparent), 0 0 18px var(--project-accent);
+}
+.forge-tab[aria-selected="true"] .idx { color: var(--project-accent); }
+.forge-stage {
+  position: relative;
+  min-height: 480px;
+  border: 1px solid var(--card-border);
+  border-radius: 18px;
+  background: var(--card-bg);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+[data-theme="paper"] .forge-stage { background: var(--surface-solid); }
+.project-panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 480px;
+  padding: 40px 46px 38px;
+  overflow: hidden;
+  animation: panelIn 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.project-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 86% 10%, color-mix(in srgb, var(--project-accent) 25%, transparent) 0%, transparent 47%);
+  opacity: 0.85;
+  pointer-events: none;
+}
+@keyframes panelIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.stage-index {
+  position: absolute;
+  right: 26px;
+  bottom: -30px;
+  z-index: 0;
+  color: var(--text);
+  font-family: var(--font-serif);
+  font-size: clamp(7.5rem, 15vw, 13rem);
+  font-weight: 900;
+  line-height: 1;
+  opacity: 0.045;
+  pointer-events: none;
+  user-select: none;
+}
+.panel-top { position: relative; z-index: 1; display: flex; justify-content: space-between; align-items: flex-start; gap: 18px; margin-bottom: 8px; }
+.project-glyph { width: 78px; height: 78px; color: var(--project-accent); filter: drop-shadow(0 0 18px color-mix(in srgb, var(--project-accent) 36%, transparent)); }
+.project-glyph svg { width: 100%; height: 100%; overflow: visible; }
+.project-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border: 1px solid color-mix(in srgb, var(--project-accent) 42%, var(--line));
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--project-accent) 8%, transparent);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+}
+.project-status::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--project-accent); box-shadow: 0 0 10px var(--project-accent); }
+.project-kicker { position: relative; z-index: 1; margin: 18px 0 8px; color: var(--project-accent); font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.2em; text-transform: uppercase; }
+.project-title { position: relative; z-index: 1; margin: 0; color: var(--text); font-family: var(--font-serif); font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 900; line-height: 1.1; letter-spacing: 0.02em; }
+.project-title span { margin-left: 12px; color: var(--muted); font-size: 0.43em; font-weight: 600; letter-spacing: 0.12em; vertical-align: middle; }
+.project-desc { position: relative; z-index: 1; max-width: 44em; margin: 18px 0 26px; color: var(--muted); font-size: 15.5px; line-height: 1.9; }
+.project-facts {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  list-style: none;
+}
+.project-facts li { min-width: 0; padding: 15px 18px 15px 0; border-right: 1px dashed var(--line); }
+.project-facts li + li { padding-left: 18px; }
+.project-facts li:last-child { padding-right: 0; border-right: 0; }
+.project-facts span { display: block; margin-bottom: 6px; color: var(--faint); font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.16em; }
+.project-facts b { display: block; color: var(--text); font-size: 13.5px; font-weight: 500; line-height: 1.55; }
+.project-facts code { font-family: var(--font-mono); font-size: 0.92em; color: var(--gold); }
+.tag-row { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 24px; }
+.tag {
+  display: inline-block;
+  padding: 5px 11px;
+  border: 1px solid color-mix(in srgb, var(--project-accent) 34%, var(--line));
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--project-accent) 7%, transparent);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+}
+.forge-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  margin-top: 16px;
+  padding: 0 4px;
+  color: var(--faint);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+}
+.forge-count { display: flex; align-items: center; gap: 10px; }
+.forge-count b { color: var(--gold); font-size: 14px; font-weight: 500; }
+.forge-progress { width: 124px; height: 2px; background: var(--line); overflow: hidden; }
+.forge-progress i { display: block; width: 20%; height: 100%; background: linear-gradient(90deg, var(--gold), var(--crimson)); transition: width 0.45s cubic-bezier(0.16, 1, 0.3, 1); }
+.forge-note { margin: 22px 0 0; color: var(--faint); font-size: 12px; letter-spacing: 0.04em; }
+
+/* ===== Community ===== */
+.community-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.community-card {
+  --card-glow: rgba(210, 85, 59, 0.25);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 232px;
+  padding: 26px 24px 22px;
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+  background: var(--card-bg);
+  color: var(--text);
+  text-decoration: none;
+  overflow: hidden;
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+[data-theme="paper"] .community-card { background: var(--surface-solid); }
+.community-card.c-ann { --card-glow: rgba(210, 85, 59, 0.3); }
+.community-card.c-ideas { --card-glow: rgba(232, 195, 122, 0.3); }
+.community-card.c-qa { --card-glow: rgba(112, 178, 158, 0.26); }
+.community-card.c-show { --card-glow: rgba(222, 142, 160, 0.26); }
+.community-card.c-general { --card-glow: rgba(165, 148, 232, 0.24); }
+.community-card.c-polls { --card-glow: rgba(240, 122, 74, 0.27); }
+.community-card::before {
+  content: "";
+  position: absolute;
+  top: -40px;
+  right: -40px;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--card-glow), transparent 68%);
+  opacity: 0.8;
+  pointer-events: none;
+  transition: transform 0.45s ease;
+}
+.community-card:hover { transform: translateY(-5px); border-color: var(--line-strong); box-shadow: var(--shadow); }
+.community-card:hover::before { transform: scale(1.3); }
+.community-top { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; margin-bottom: 22px; }
+.community-icon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--gold-soft);
+  color: var(--gold);
+}
+.community-icon svg { width: 23px; height: 23px; }
+.community-index { color: var(--faint); font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.16em; }
+.community-card h3 { position: relative; z-index: 1; margin: 0; font-family: var(--font-serif); font-size: 22px; font-weight: 700; letter-spacing: 0.02em; }
+.community-card h3 small { display: block; margin-top: 4px; color: var(--gold); font-family: var(--font-sans); font-size: 11.5px; font-weight: 500; letter-spacing: 0.18em; }
+.community-card p { position: relative; z-index: 1; flex: 1; margin: 12px 0 20px; color: var(--muted); font-size: 13.5px; line-height: 1.75; }
+.community-go {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--gold);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.community-go svg { width: 13px; height: 13px; transition: transform 0.25s ease; }
+.community-card:hover .community-go svg { transform: translate(3px, -3px); }
+.policy-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  margin-top: 22px;
+  padding: 16px 20px;
+  border: 1px dashed var(--line);
+  border-radius: 14px;
+  background: var(--btn-ghost-bg);
+  color: var(--faint);
+  font-size: 12.5px;
+}
+.policy-bar strong { margin-right: 4px; color: var(--gold); font-family: var(--font-mono); font-size: 10.5px; font-weight: 500; letter-spacing: 0.1em; }
+.policy-bar a { color: var(--muted); text-decoration: none; border-bottom: 1px solid var(--line); transition: color 0.2s ease, border-color 0.2s ease; }
+.policy-bar a:hover { color: var(--gold); border-color: var(--gold); }
+
+/* ===== Creed ===== */
+.creed { padding: 0; }
+.creed-shell {
+  position: relative;
+  padding: 92px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  text-align: center;
+  overflow: hidden;
+}
+.creed-shell::before,
+.creed-shell::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  width: 1px;
+  height: 44px;
+  background: linear-gradient(180deg, transparent, var(--gold));
+  opacity: 0.55;
+}
+.creed-shell::before { top: 0; }
+.creed-shell::after { bottom: 0; transform: rotate(180deg); }
+.creed-watermark {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  color: var(--text);
+  font-family: var(--font-serif);
+  font-size: clamp(14rem, 32vw, 26rem);
+  font-weight: 900;
+  line-height: 1;
+  opacity: 0.035;
+  pointer-events: none;
+  user-select: none;
+}
+.creed-lines { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 18px; }
+.creed-mark { margin-bottom: 8px; color: var(--crimson); font-family: var(--font-serif); font-size: 64px; line-height: 0.55; opacity: 0.7; }
+.creed-line {
+  margin: 0;
+  color: var(--text);
+  font-family: var(--font-serif);
+  font-size: clamp(1.35rem, 3.1vw, 2.55rem);
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: 0.05em;
+}
+.creed-line:nth-of-type(2) { color: var(--gold); }
+.creed-line .no { margin-right: 16px; color: var(--faint); font-family: var(--font-mono); font-size: 0.34em; letter-spacing: 0.18em; vertical-align: middle; }
+
+/* ===== Outro ===== */
+.outro { padding: 110px 0 90px; text-align: center; }
+.outro-crest { width: 58px; height: 58px; margin: 0 auto 24px; color: var(--gold); opacity: 0.92; filter: drop-shadow(0 0 16px rgba(232, 195, 122, 0.24)); }
+.outro h2 { max-width: 18em; margin: 0 auto 18px; font-family: var(--font-serif); font-size: clamp(2rem, 4.8vw, 3.7rem); font-weight: 900; line-height: 1.25; letter-spacing: 0.02em; }
+.outro h2 em { font-style: normal; color: var(--gold); }
+.outro p { max-width: 36em; margin: 0 auto 32px; color: var(--muted); font-size: 15.5px; line-height: 1.9; }
+.outro-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+
+/* ===== Footer ===== */
+.site-footer { padding: 56px 0 26px; border-top: 1px solid var(--line); background: var(--bg-soft); }
+.footer-grid { display: grid; grid-template-columns: 1.5fr 0.9fr 1fr 1.1fr; gap: 36px; }
+.footer-brand p { max-width: 26em; margin: 16px 0 0; color: var(--faint); font-size: 13px; line-height: 1.8; }
+.footer-col h4 { margin: 4px 0 16px; color: var(--gold); font-family: var(--font-mono); font-size: 10.5px; font-weight: 500; letter-spacing: 0.2em; }
+.footer-col ul { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.footer-col a { color: var(--muted); font-size: 13px; text-decoration: none; transition: color 0.2s ease; }
+.footer-col a:hover { color: var(--gold); }
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  margin-top: 46px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  color: var(--faint);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+}
+.footer-bottom a { color: var(--muted); text-decoration: none; }
+.footer-bottom a:hover { color: var(--gold); }
+
+/* ===== Responsive ===== */
+@media (max-width: 960px) {
+  .hero-inner { grid-template-columns: 1fr; gap: 12px; }
+  .hero-copy { position: relative; z-index: 2; }
+  .hero-stage { max-width: 430px; justify-self: center; margin-top: -14px; }
+  .about-grid { grid-template-columns: 1fr; gap: 38px; }
+  .forge { grid-template-columns: 1fr; gap: 20px; }
+  .forge-rail { flex-direction: row; padding-left: 0; gap: 10px; overflow-x: auto; padding-bottom: 6px; scrollbar-width: thin; }
+  .forge-rail::before { display: none; }
+  .forge-tab { flex: 0 0 auto; width: auto; min-width: 148px; grid-template-columns: 26px minmax(0, 1fr); padding: 11px 14px; border-color: var(--line); background: var(--btn-ghost-bg); }
+  .forge-tab::before { display: none; }
+  .forge-tab .name { font-size: 16px; }
+  .forge-tab .cn { font-size: 11px; }
+  .forge-stage, .project-panel { min-height: 0; }
+  .project-panel { padding: 32px 32px 30px; }
+  .community-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .footer-grid { grid-template-columns: 1.4fr 1fr 1fr; }
+  .footer-brand { grid-column: 1 / -1; }
+}
+@media (max-width: 820px) {
+  .nav-shell { height: 70px; }
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    padding: 14px 28px 22px;
+    background: var(--header-bg);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    backdrop-filter: blur(18px) saturate(140%);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-links.is-open { display: flex; }
+  .nav-link { display: block; padding: 12px 14px; border-radius: 10px; font-size: 15px; }
+  .nav-link.is-current::after { left: 6px; top: 50%; bottom: auto; transform: translateY(-50%); }
+  .nav-toggle { display: block; }
+  .theme-toggle { padding: 8px 10px; }
+  .nav-github span { display: none; }
+  .nav-github { padding: 8px 10px; }
+}
+@media (max-width: 640px) {
+  .nav-shell, .shell, .hero-inner { width: min(1240px, 100% - 36px); }
+  .section { padding: 84px 0; }
+  .hero { padding: 108px 0 74px; }
+  .hero-title { font-size: clamp(3.1rem, 15vw, 5.2rem); }
+  .hero-cn { letter-spacing: 0.26em; }
+  .hero-stage { max-width: 370px; margin-top: 0; }
+  .hero-scroll { display: none; }
+  .hero-vertical { top: 90px; right: -8px; }
+  .hero-meta { gap: 8px 16px; font-size: 10px; }
+  .dossier { padding: 24px 20px 22px; }
+  .dossier dl div { grid-template-columns: 64px minmax(0, 1fr); gap: 10px; }
+  .project-panel { padding: 26px 22px 24px; }
+  .panel-top { align-items: flex-start; }
+  .project-glyph { width: 62px; height: 62px; }
+  .project-status { font-size: 9.5px; padding: 5px 9px; }
+  .project-title span { display: block; margin: 8px 0 0; }
+  .project-facts { grid-template-columns: 1fr; }
+  .project-facts li { padding: 12px 0 !important; border-right: 0; border-bottom: 1px dashed var(--line); }
+  .project-facts li:last-child { border-bottom: 0; }
+  .forge-foot { flex-wrap: wrap; }
+  .community-grid { grid-template-columns: 1fr; }
+  .community-card { min-height: 0; }
+  .creed-shell { padding: 70px 0; }
+  .outro { padding: 84px 0 70px; }
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 30px 24px; }
+  .footer-brand { grid-column: 1 / -1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+  .js .reveal { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- ===== SVG sprite ===== -->
+<svg class="svg-sprite" aria-hidden="true" focusable="false" width="0" height="0">
+  <symbol id="i-fan" viewBox="0 0 64 64">
+    <path d="M32 51 10.5 39.8A24.5 24.5 0 0 1 53.5 39.8Z" fill="currentColor" fill-opacity=".16" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M32 51 16 34.5M32 51 21.6 29.4M32 51 28.4 26.6M32 51 35.6 26.6M32 51 42.4 29.4M32 51 48 34.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+    <circle cx="32" cy="51" r="3" fill="currentColor"/>
+    <path d="M32 10l3.2 4.3L32 18.6 28.8 14.3Z" fill="currentColor"/>
+  </symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24">
+    <path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="i-github" viewBox="0 0 24 24">
+    <path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.03A9.56 9.56 0 0 1 12 6.8c.85 0 1.7.11 2.5.34 1.9-1.3 2.74-1.03 2.74-1.03.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z" fill="currentColor"/>
+  </symbol>
+  <symbol id="i-bell" viewBox="0 0 64 64">
+    <path d="M32 11c-7.4 0-11.8 5.2-11.8 12.4v7.3L15.6 38h32.8l-4.6-7.3v-7.3C43.8 16.2 39.4 11 32 11Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M26.5 44a5.5 5.5 0 0 0 11 0M32 11V7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="i-bulb" viewBox="0 0 64 64">
+    <path d="M24.5 38.5a14 14 0 1 1 15 0c-2.2 1.6-3.2 3.6-3.2 6.2h-8.6c0-2.6-1-4.6-3.2-6.2Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M27.8 49.5h8.4M30 55h4M32 22v9M28 29l4 3 4-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="i-bubble" viewBox="0 0 64 64">
+    <path d="M12 15h40a3 3 0 0 1 3 3v22a3 3 0 0 1-3 3H31l-10 8v-8h-9a3 3 0 0 1-3-3V18a3 3 0 0 1 3-3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M26.5 26.5a5.5 5.5 0 1 1 8.5 4.7c-2 1.2-3 2.3-3 4.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="32" cy="39" r="1.5" fill="currentColor"/>
+  </symbol>
+  <symbol id="i-frame" viewBox="0 0 64 64">
+    <rect x="10" y="14" width="44" height="36" rx="4" fill="none" stroke="currentColor" stroke-width="2"/>
+    <circle cx="23" cy="26" r="3.2" fill="none" stroke="currentColor" stroke-width="2"/>
+    <path d="M12 43l12-11 8 7 6-5 15 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="i-chat" viewBox="0 0 64 64">
+    <path d="M11 16h34a3 3 0 0 1 3 3v18a3 3 0 0 1-3 3H27l-9 7v-7h-7a3 3 0 0 1-3-3V19a3 3 0 0 1 3-3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M19 25h18M19 32h12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    <path d="M45 27h8a3 3 0 0 1 3 3v15a3 3 0 0 1-3 3h-2v6l-8-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="i-poll" viewBox="0 0 64 64">
+    <path d="M13 51V34M26 51V21M39 51V27M52 51V14M9 51h46" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="13" cy="29" r="2" fill="currentColor"/><circle cx="26" cy="16" r="2" fill="currentColor"/><circle cx="39" cy="22" r="2" fill="currentColor"/><circle cx="52" cy="9" r="2" fill="currentColor"/>
+  </symbol>
+</svg>
+
+<div class="atmosphere" aria-hidden="true"></div>
+
+<!-- ===== Header ===== -->
+<header class="site-header">
+  <div class="nav-shell">
+    <a class="brand" href="#atelier" aria-label="Atelier-Official 异世界工坊 · 回到卷首">
+      <svg class="brand-mark" aria-hidden="true"><use href="#i-fan"></use></svg>
+      <span class="brand-text">
+        <strong>异世界工坊</strong>
+        <small>ATELIER-OFFICIAL</small>
+      </span>
+    </a>
+
+    <nav class="nav-links" id="site-nav" aria-label="主导航">
+      <a class="nav-link" href="#about">工坊卷宗</a>
+      <a class="nav-link" href="#projects">五域项目</a>
+      <a class="nav-link" href="#community">工坊社区</a>
+      <a class="nav-link" href="#creed">工坊信条</a>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="theme-toggle" type="button" aria-label="切换墨色与宣纸主题" aria-pressed="false" title="切换墨色 / 宣纸主题">
+        <span class="lamp" aria-hidden="true"></span>
+        <span class="theme-label">墨色</span>
+      </button>
+      <a class="nav-github" href="https://github.com/Atelier-Official" target="_blank" rel="noopener noreferrer" aria-label="前往 Atelier-Official GitHub 组织">
+        <svg aria-hidden="true"><use href="#i-github"></use></svg>
+        <span>GitHub</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-label="打开导航菜单" aria-controls="site-nav" aria-expanded="false">
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- ===== View: 卷首 Hero ===== -->
+  <section class="hero" id="atelier">
+    <div class="hero-vertical" aria-hidden="true">异世界工坊</div>
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="star">✦</span> ATELIER FILE · EST. 2026 <span class="star">✦</span></p>
+        <h1 class="hero-title">
+          <span class="line line-a">ATELIER</span>
+          <span class="line line-b">OFFICIAL</span>
+        </h1>
+        <p class="hero-cn">异世界工坊</p>
+        <p class="hero-lead">把中二幻想，写成能跑的玩法系统。</p>
+        <p class="hero-desc">专注 Minecraft 服务端玩法系统、核心框架与技能特效。从五维属性与契约玩法，到一套骨架驱动技能、时装与特效的完整工坊体系。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#projects">展开五域 <svg aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+          <a class="btn btn-ghost" href="https://github.com/orgs/Atelier-Official/discussions" target="_blank" rel="noopener noreferrer">走进工坊社区 <svg aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+        </div>
+        <div class="hero-meta" aria-label="工坊关键词">
+          <span>Minecraft 服务端</span>
+          <span>RPG 玩法系统</span>
+          <span>技能动作与特效</span>
+        </div>
+      </div>
+
+      <div class="hero-stage" aria-hidden="false">
+        <div class="emblem-glow" aria-hidden="true"></div>
+        <div class="emblem-wrap">
+          <svg class="emblem" viewBox="0 0 560 560" role="img" aria-label="异世界工坊赤金折扇徽记">
+            <defs>
+              <radialGradient id="eg-halo" cx="50%" cy="50%" r="50%">
+                <stop offset="0" stop-color="#d2553b" stop-opacity=".32"/>
+                <stop offset=".55" stop-color="#e8c37a" stop-opacity=".1"/>
+                <stop offset="1" stop-color="#e8c37a" stop-opacity="0"/>
+              </radialGradient>
+              <radialGradient id="eg-sun" cx="50%" cy="45%" r="55%">
+                <stop offset="0" stop-color="#d2553b"/>
+                <stop offset="1" stop-color="#6e1b14"/>
+              </radialGradient>
+              <radialGradient id="eg-medal" cx="50%" cy="45%" r="62%">
+                <stop offset="0" stop-color="#4d1e15"/>
+                <stop offset=".75" stop-color="#2a120e"/>
+                <stop offset="1" stop-color="#190b09"/>
+              </radialGradient>
+              <linearGradient id="eg-gold" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#fff2c8"/>
+                <stop offset=".45" stop-color="#edc77f"/>
+                <stop offset="1" stop-color="#b9823b"/>
+              </linearGradient>
+              <linearGradient id="eg-fan" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#f9e6ba"/>
+                <stop offset=".55" stop-color="#e9b56f"/>
+                <stop offset="1" stop-color="#b8422e"/>
+              </linearGradient>
+              <path id="eg-orbit" d="M 280,280 m -242,0 a 242,242 0 1,1 484,0 a 242,242 0 1,1 -484,0"/>
+              <path id="eg-spark" d="M0 -9 L2 -2 L9 0 L2 2 L0 9 L-2 2 L-9 0 L-2 -2 Z" fill="#f6dc9e"/>
+              <g id="eg-petal">
+                <path d="M0 0 C5 -7 14 -7 18 0 C14 7 5 7 0 0 Z" fill="#e58a68"/>
+              </g>
+            </defs>
+
+            <circle cx="280" cy="280" r="266" fill="url(#eg-halo)"/>
+
+            <g class="emblem-rotor">
+              <circle class="ring-line" cx="280" cy="280" r="252" stroke-width="1.2" opacity=".55"/>
+              <circle cx="280" cy="280" r="243" fill="none" stroke="#e8c37a" stroke-opacity=".3" stroke-width="1" stroke-dasharray="2 10"/>
+              <text class="emblem-ring-text">
+                <textPath href="#eg-orbit" startOffset="0" textLength="1490" lengthAdjust="spacing">✦ ATELIER-OFFICIAL ✦ 异世界工坊 ✦ EST. 2026 ✦ ✦ ATELIER-OFFICIAL ✦ 异世界工坊 ✦ EST. 2026 ✦ ✦ ATELIER-OFFICIAL ✦ 异世界工坊 ✦ EST. 2026 ✦</textPath>
+              </text>
+            </g>
+
+            <g class="emblem-rotor rev">
+              <circle cx="280" cy="280" r="218" fill="none" stroke="#e8c37a" stroke-opacity=".26" stroke-width="1" stroke-dasharray="1 15"/>
+            </g>
+
+            <g class="emblem-pulse">
+              <circle cx="280" cy="272" r="142" fill="url(#eg-sun)" opacity=".7"/>
+              <circle cx="280" cy="272" r="142" fill="none" stroke="#e8c37a" stroke-opacity=".32" stroke-width="1.2"/>
+            </g>
+
+            <circle cx="280" cy="272" r="175" fill="none" stroke="url(#eg-gold)" stroke-opacity=".36" stroke-width="1.4" stroke-dasharray="3 6"/>
+
+            <g transform="translate(280 392) scale(1.82) translate(-188 -236)">
+              <circle cx="188" cy="170" r="96" fill="url(#eg-medal)"/>
+              <circle cx="188" cy="170" r="80" fill="none" stroke="#e8c37a" stroke-opacity=".22" stroke-width="1" stroke-dasharray="3 5"/>
+              <path d="M188 236 L115.3 194 A84 84 0 0 1 260.7 194 Z" fill="url(#eg-fan)"/>
+              <path d="M188 236 L128.6 176.6 M188 236 L146 163.3 M188 236 L166.3 154.9 M188 236 L188 152 M188 236 L209.7 154.9 M188 236 L230 163.3 M188 236 L247.4 176.6" stroke="#4a1711" stroke-opacity=".55" stroke-width="1.4"/>
+              <path d="M149.9 214 A44 44 0 0 1 226.1 214" fill="none" stroke="#7a2118" stroke-opacity=".5" stroke-width="1.4"/>
+              <circle cx="188" cy="236" r="7" fill="#f3d08a" stroke="#8c2a1e" stroke-width="1.5"/>
+              <path d="M188 243 v9" stroke="#e8c37a" stroke-width="2"/>
+              <circle cx="188" cy="255" r="3.5" fill="#d2553b" stroke="#e8c37a" stroke-width="1"/>
+              <circle cx="188" cy="170" r="96" fill="none" stroke="url(#eg-gold)" stroke-width="4"/>
+              <circle cx="188" cy="170" r="89" fill="none" stroke="#fff5dd" stroke-opacity=".15" stroke-width="1"/>
+              <path d="M188 44 l8 9 -8 9 -8 -9 z" fill="#e8c37a"/>
+              <path d="M188 278 l6 7 -6 7 -6 -7 z" fill="#e8c37a" opacity=".85"/>
+            </g>
+
+            <g aria-hidden="true">
+              <g transform="translate(190 128) rotate(-28) scale(.58)"><use href="#eg-petal" class="petal p1"/></g>
+              <g transform="translate(430 156) rotate(24) scale(.5)"><use href="#eg-petal" class="petal p2"/></g>
+              <g transform="translate(128 330) rotate(18) scale(.44)"><use href="#eg-petal" class="petal p3"/></g>
+              <g transform="translate(398 454) rotate(-16) scale(.5)"><use href="#eg-petal" class="petal p4"/></g>
+              <g transform="translate(476 326) rotate(34) scale(.38)"><use href="#eg-petal" class="petal p5"/></g>
+              <g transform="translate(196 474) rotate(-30) scale(.36)"><use href="#eg-petal" class="petal p6"/></g>
+              <use href="#eg-spark" class="twinkle t1" transform="translate(92 222) scale(.55)"/>
+              <use href="#eg-spark" class="twinkle t2" transform="translate(464 112) scale(.46)"/>
+              <use href="#eg-spark" class="twinkle t3" transform="translate(482 406) scale(.38)"/>
+              <use href="#eg-spark" class="twinkle t4" transform="translate(82 422) scale(.34)"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+    <a class="hero-scroll" href="#about">展卷入坊 <span aria-hidden="true">↓</span></a>
+  </section>
+
+  <!-- ===== View: 工坊卷宗 About ===== -->
+  <section class="section about" id="about">
+    <div class="shell">
+      <header class="section-head reveal">
+        <p class="section-kicker">01 / 卷宗 · PROFILE</p>
+        <h2 class="section-title">一座把设定锻成代码的<br><em>异世界工坊</em></h2>
+        <p class="section-desc">这里没有只停留在设定集里的幻想——每一个机制、每一套属性、每一道刀光，最终都要能被编译、被运行、被玩家亲手握住。</p>
+      </header>
+
+      <div class="about-grid">
+        <div class="about-copy reveal">
+          <p class="lead">Atelier-Official（异世界工坊）是 <mark>Kaesong-Nan</mark> 的 Minecraft 服务端工作室。</p>
+          <p>我们专注把「异世界」的设定做成能编译、能运行的玩法系统：从核心框架库、五维属性与装备，到契约玩法、异火体系，再到技能动作与特效表现。</p>
+          <p>在工坊里，一套 46 骨骨架可以同时驱动技能、时装与特效，一份设计文档会一路走向可运行的插件与客户端渲染。幻想不是装饰，是工程图纸的第一行。</p>
+          <div class="about-pillars" aria-label="工坊专注方向">
+            <span class="pillar">服务端玩法系统</span>
+            <span class="pillar">核心框架库</span>
+            <span class="pillar">技能动作与特效</span>
+            <span class="pillar">视觉与手感</span>
+          </div>
+        </div>
+
+        <aside class="dossier reveal" style="--delay:120ms" aria-label="工坊档案卡">
+          <div class="dossier-top"><span>WORKSHOP DOSSIER</span><span>NO. 001</span></div>
+          <dl>
+            <div><dt>工坊名</dt><dd>Atelier-Official · 异世界工坊</dd></div>
+            <div><dt>主理人</dt><dd><a href="https://github.com/Kaesong-Nan" target="_blank" rel="noopener noreferrer">Kaesong-Nan</a></dd></div>
+            <div><dt>成立</dt><dd>2026</dd></div>
+            <div><dt>领域</dt><dd>Minecraft 服务端玩法 / 核心框架 / 技能特效</dd></div>
+            <div><dt>状态</dt><dd><span class="status-live">持续锻造中</span></dd></div>
+          </dl>
+          <div class="seal" aria-hidden="true">工坊</div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== View: 五域项目 Projects ===== -->
+  <section class="section projects" id="projects">
+    <div class="shell">
+      <header class="section-head reveal">
+        <p class="section-kicker">02 / 五域 · PROJECTS</p>
+        <h2 class="section-title">五域星图，<em>各司其职</em></h2>
+        <p class="section-desc">从底座到表达，五个原创项目拼成工坊的完整版图。点击左侧卷标，逐域展开。</p>
+      </header>
+
+      <div class="reveal">
+        <div class="forge">
+          <div class="forge-rail" role="tablist" aria-label="工坊五域项目" aria-orientation="vertical">
+            <button class="forge-tab" type="button" role="tab" id="tab-aetheris" aria-controls="panel-aetheris" aria-selected="true" tabindex="0" data-project="aetheris" style="--project-accent:#e8c37a">
+              <span class="idx">壹</span><span class="name">Aetheris</span><span class="cn">以太本源</span>
+            </button>
+            <button class="forge-tab" type="button" role="tab" id="tab-octant" aria-controls="panel-octant" aria-selected="false" tabindex="-1" data-project="octant" style="--project-accent:#7cc4b2">
+              <span class="idx">贰</span><span class="name">Octant</span><span class="cn">核心框架库</span>
+            </button>
+            <button class="forge-tab" type="button" role="tab" id="tab-veyra" aria-controls="panel-veyra" aria-selected="false" tabindex="-1" data-project="veyra" style="--project-accent:#de8ea0">
+              <span class="idx">叁</span><span class="name">Veyra</span><span class="cn">本源之契</span>
+            </button>
+            <button class="forge-tab" type="button" role="tab" id="tab-scoria" aria-controls="panel-scoria" aria-selected="false" tabindex="-1" data-project="scoria" style="--project-accent:#f07a4a">
+              <span class="idx">肆</span><span class="name">Scoria</span><span class="cn">异火</span>
+            </button>
+            <button class="forge-tab" type="button" role="tab" id="tab-gestalt" aria-controls="panel-gestalt" aria-selected="false" tabindex="-1" data-project="gestalt" style="--project-accent:#a99af5">
+              <span class="idx">伍</span><span class="name">Gestalt</span><span class="cn">御形众影</span>
+            </button>
+          </div>
+
+          <div class="forge-stage">
+            <article class="project-panel" id="panel-aetheris" role="tabpanel" aria-labelledby="tab-aetheris" data-project="aetheris" style="--project-accent:#e8c37a">
+              <span class="stage-index" aria-hidden="true">01</span>
+              <div class="panel-top">
+                <div class="project-glyph" aria-hidden="true">
+                  <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="50" cy="50" r="38" stroke-width="1.2" stroke-dasharray="2 6" opacity=".6"/>
+                    <path d="M50 14l8.8 25.4L82 50l-23.2 10.6L50 86l-8.8-25.4L18 50l23.2-10.6Z" stroke-width="1.8"/>
+                    <path d="M50 29l4.5 16.5L70 50l-15.5 4.5L50 71l-4.5-16.5L30 50l15.5-4.5Z" fill="currentColor" fill-opacity=".2" stroke-width="1.4"/>
+                    <circle cx="50" cy="50" r="4" fill="currentColor"/>
+                  </svg>
+                </div>
+                <span class="project-status">私有开发中</span>
+              </div>
+              <p class="project-kicker">PROJECT 01 · 五维属性与装备系统</p>
+              <h3 class="project-title">Aetheris <span>以太本源</span></h3>
+              <p class="project-desc">面向 Paper / Spigot 1.21.11 的五维属性与装备系统，拆分为四个模块，把属性计算、装备能力与外部集成做成可扩展的底层体系。</p>
+              <ul class="project-facts">
+                <li><span>平台</span><b>Paper / Spigot 1.21.11</b></li>
+                <li><span>架构</span><b>4 个模块 · <code>api / plugin / item-core / integrations</code></b></li>
+                <li><span>核心</span><b>五维属性 · 装备系统</b></li>
+              </ul>
+              <div class="tag-row"><span class="tag">API</span><span class="tag">五维属性</span><span class="tag">装备</span><span class="tag">1.21.11</span></div>
+            </article>
+
+            <article class="project-panel" id="panel-octant" role="tabpanel" aria-labelledby="tab-octant" data-project="octant" style="--project-accent:#7cc4b2" hidden>
+              <span class="stage-index" aria-hidden="true">02</span>
+              <div class="panel-top">
+                <div class="project-glyph" aria-hidden="true">
+                  <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M50 12l27 18 11 32-17 25H29L12 62l11-32Z" stroke-width="1.8"/>
+                    <path d="M50 26l17 11.5 7 20-11 15.5H37L26 57.5l7-20Z" stroke-width="1.2" opacity=".65"/>
+                    <path d="M50 12v76M12 62l76-24M23 38l54 48M77 38L23 86" stroke-width="1" opacity=".45"/>
+                    <circle cx="50" cy="50" r="7" fill="currentColor" fill-opacity=".2" stroke-width="1.6"/>
+                  </svg>
+                </div>
+                <span class="project-status">私有开发中</span>
+              </div>
+              <p class="project-kicker">PROJECT 02 · 底层能力与公共模块</p>
+              <h3 class="project-title">Octant <span>核心框架库</span></h3>
+              <p class="project-desc">收拢可复用的底层能力与公共模块，为工坊的其余项目提供统一底座。把重复的轮子磨成可靠的轴承，让上层玩法专注于「好玩」本身。</p>
+              <ul class="project-facts">
+                <li><span>定位</span><b>核心框架库</b></li>
+                <li><span>职责</span><b>底层能力 · 公共模块</b></li>
+                <li><span>服务对象</span><b>工坊全系项目</b></li>
+              </ul>
+              <div class="tag-row"><span class="tag">核心库</span><span class="tag">公共模块</span><span class="tag">统一底座</span></div>
+            </article>
+
+            <article class="project-panel" id="panel-veyra" role="tabpanel" aria-labelledby="tab-veyra" data-project="veyra" style="--project-accent:#de8ea0" hidden>
+              <span class="stage-index" aria-hidden="true">03</span>
+              <div class="panel-top">
+                <div class="project-glyph" aria-hidden="true">
+                  <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="39" cy="50" r="24" stroke-width="1.8"/>
+                    <circle cx="61" cy="50" r="24" stroke-width="1.8"/>
+                    <path d="M50 30c5 6 8 12.5 8 20s-3 14-8 20c-5-6-8-12.5-8-20s3-14 8-20Z" stroke-width="1.4" fill="currentColor" fill-opacity=".13"/>
+                    <path d="M50 22l4.5 6.5L50 35l-4.5-6.5ZM50 65l4.5 6.5L50 78l-4.5-6.5Z" stroke-width="1.2" opacity=".75"/>
+                    <circle cx="50" cy="50" r="3.2" fill="currentColor"/>
+                  </svg>
+                </div>
+                <span class="project-status">方案完善中</span>
+              </div>
+              <p class="project-kicker">PROJECT 03 · 契约玩法方案</p>
+              <h3 class="project-title">Veyra <span>本源之契</span></h3>
+              <p class="project-desc">围绕「本源之契」展开的玩法方案，持续完善规则、流程与系统细节。当契约落笔，力量与代价便同时被写进条款。</p>
+              <ul class="project-facts">
+                <li><span>定位</span><b>契约玩法方案</b></li>
+                <li><span>关键词</span><b>本源之契</b></li>
+                <li><span>推进中</span><b>规则 · 流程 · 系统细节</b></li>
+              </ul>
+              <div class="tag-row"><span class="tag">契约</span><span class="tag">玩法设计</span><span class="tag">规则流程</span></div>
+            </article>
+
+            <article class="project-panel" id="panel-scoria" role="tabpanel" aria-labelledby="tab-scoria" data-project="scoria" style="--project-accent:#f07a4a" hidden>
+              <span class="stage-index" aria-hidden="true">04</span>
+              <div class="panel-top">
+                <div class="project-glyph" aria-hidden="true">
+                  <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M51 11c4 15-8 20-8 33 0 7 5 12 11 12 7 0 12-6 12-14 8 9 13 18 12 28-1 11-12 20-26 20-16 0-28-11-28-26 0-14 8-24 18-32 1 9 4 14 8 16-2-14 2-26 1-37Z" stroke-width="1.8"/>
+                    <path d="M53 56c-2 7-6 9-10 13-3 3-4 7-3 11 4 5 9 6 14 5 8-1 13-7 13-14-3-7-8-12-14-15Z" fill="currentColor" fill-opacity=".22" stroke-width="1.2"/>
+                    <circle cx="32" cy="24" r="2" fill="currentColor" opacity=".7"/><circle cx="72" cy="22" r="1.6" fill="currentColor" opacity=".55"/>
+                  </svg>
+                </div>
+                <span class="project-status">设计文档细化中</span>
+              </div>
+              <p class="project-kicker">PROJECT 04 · 异火体系设计</p>
+              <h3 class="project-title">Scoria <span>异火</span></h3>
+              <p class="project-desc">「异火」体系的细化设计文档，打磨机制、表现与落地细节。每一簇火都有自己的颜色、温度与规则，而不是一团换皮粒子。</p>
+              <ul class="project-facts">
+                <li><span>定位</span><b>异火体系设计文档</b></li>
+                <li><span>关键词</span><b>异火</b></li>
+                <li><span>打磨中</span><b>机制 · 表现 · 落地细节</b></li>
+              </ul>
+              <div class="tag-row"><span class="tag">异火</span><span class="tag">机制设计</span><span class="tag">视觉表现</span></div>
+            </article>
+
+            <article class="project-panel" id="panel-gestalt" role="tabpanel" aria-labelledby="tab-gestalt" data-project="gestalt" style="--project-accent:#a99af5" hidden>
+              <span class="stage-index" aria-hidden="true">05</span>
+              <div class="panel-top">
+                <div class="project-glyph" aria-hidden="true">
+                  <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M50 14l30 17v34L50 86 20 65V31Z" stroke-width="1.7"/>
+                    <path d="M50 14v72M20 31l60 34M80 31L20 65" stroke-width="1" opacity=".42"/>
+                    <circle cx="50" cy="14" r="3.2" fill="currentColor"/><circle cx="80" cy="31" r="3.2" fill="currentColor"/><circle cx="80" cy="65" r="3.2" fill="currentColor"/><circle cx="50" cy="86" r="3.2" fill="currentColor"/><circle cx="20" cy="65" r="3.2" fill="currentColor"/><circle cx="20" cy="31" r="3.2" fill="currentColor"/>
+                    <circle cx="50" cy="50" r="13" fill="currentColor" fill-opacity=".16" stroke-width="1.5"/>
+                    <path d="M44 50h12M50 44v12" stroke-width="1.6"/>
+                  </svg>
+                </div>
+                <span class="project-status">私有开发中</span>
+              </div>
+              <p class="project-kicker">PROJECT 05 · 技能动作与特效框架</p>
+              <h3 class="project-title">Gestalt <span>御形众影</span></h3>
+              <p class="project-desc">服务端权威 + 客户端渲染的技能动作与特效框架。一套 46 骨骨架同时驱动技能、时装与特效，让动作与视觉成为可复用的工坊资产。</p>
+              <ul class="project-facts">
+                <li><span>架构</span><b>服务端权威 + 客户端渲染</b></li>
+                <li><span>骨架</span><b>一套 46 骨骨架</b></li>
+                <li><span>驱动</span><b>技能 · 时装 · 特效</b></li>
+              </ul>
+              <div class="tag-row"><span class="tag">46 骨</span><span class="tag">技能动作</span><span class="tag">特效</span><span class="tag">时装</span></div>
+            </article>
+          </div>
+        </div>
+
+        <div class="forge-foot" aria-live="polite">
+          <span class="forge-count">第 <b>01</b> / 05 域</span>
+          <span class="forge-progress" aria-hidden="true"><i></i></span>
+        </div>
+        <p class="forge-note">以上为工坊原创项目，私有项目暂不提供公开仓库访问。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== View: 工坊社区 Community ===== -->
+  <section class="section community" id="community">
+    <div class="shell">
+      <header class="section-head reveal">
+        <p class="section-kicker">03 / 社区 · DISCUSSIONS</p>
+        <h2 class="section-title">工坊的门，<em>向造物者敞开</em></h2>
+        <p class="section-desc">公告、想法、提问与作品分享，都欢迎来 GitHub Discussions。六个分区各司其位，先选一个想聊的方向。</p>
+      </header>
+
+      <div class="community-grid">
+        <a class="community-card c-ann reveal" href="https://github.com/orgs/Atelier-Official/discussions/categories/announcements" target="_blank" rel="noopener noreferrer" style="--delay:0ms">
+          <div class="community-top"><span class="community-icon"><svg aria-hidden="true"><use href="#i-bell"></use></svg></span><span class="community-index">01</span></div>
+          <h3>Announcements<small>工坊公告</small></h3>
+          <p>版本进展、开发日志与工坊公告。开张的第一封信，就钉在这里。</p>
+          <span class="community-go">查看公告 <svg aria-hidden="true"><use href="#i-arrow"></use></svg></span>
+        </a>
+
+        <a class="community-card c-ideas reveal" href="https://github.com/orgs/Atelier-Official/discussions/categories/ideas" target="_blank" rel="noopener noreferrer" style="--delay:70ms">
+          <div class="community-top"><span class="community-icon"><svg aria-hidden="true"><use href="#i-bulb"></use></svg></span><span class="community-index">02</span></div>
+          <h3>Ideas<small>想法与点子</small></h3>
+          <p>玩法机制、系统设计与新项目点子。哪怕只是一句「如果这样会怎样」。</p>
+          <span class="community-go">提出想法 <svg aria-hidden="true"><use href="#i-arrow"></use></svg></span>
+        </a>
+
+        <a class="community-card c-qa reveal" href="https://github.com/orgs/Atelier-Official/discussions/categories/q-a" target="_blank" rel="noopener noreferrer" style="--delay:140ms">
+          <div class="community-top"><span class="community-icon"><svg aria-hidden="true"><use href="#i-bubble"></use></svg></span><span class="community-index">03</span></div>
+          <h3>Q&amp;A<small>提问与解答</small></h3>
+          <p>安装、配置与使用问题。把报错和复现步骤贴上，工坊里的同好会来帮忙。</p>
+          <span class="community-go">发起提问 <svg aria-hidden="true"><use href="#i-arrow"></use></svg></span>
+        </a>
+
+        <a class="community-card c-show reveal" href="https://github.com/orgs/Atelier-Official/discussions/categories/show-and-tell" target="_blank" rel="noopener noreferrer" style="--delay:0ms">
+          <div class="community-top"><span class="community-icon"><svg aria-hidden="true"><use href="#i-frame"></use></svg></span><span class="community-index">04</span></div>
+          <h3>Show and tell<small>作品展示</small></h3>
+          <p>实机截图、技能特效与作品分享。让你熬夜调出来的那道光，被别人看见。</p>
+          <span class="community-go">分享作品 <svg aria-hidden="true"><use href="#i-arrow"></use></svg></span>
+        </a>
+
+        <a class="community-card c-general reveal" href="https://github.com/orgs/Atelier-Official/discussions/categories/general" target="_blank" rel="noopener noreferrer" style="--delay:70ms">
+          <div class="community-top"><span class="community-icon"><svg aria-hidden="true"><use href="#i-chat"></use></svg></span><span class="community-index">05</span></div>
+          <h3>General<small>工坊客厅</small></h3>
+          <p>随便聊聊，Minecraft 与 RPG 相关都行。泡杯茶，坐下来慢慢说。</p>
+          <span class="community-go">进入闲聊 <svg aria-hidden="true"><use href="#i-arrow"></use></svg></span>
+        </a>
+
+        <a class="community-card c-polls reveal" href="https://github.com/orgs/Atelier-Official/discussions/categories/polls" target="_blank" rel="noopener noreferrer" style="--delay:140ms">
+          <div class="community-top"><span class="community-icon"><svg aria-hidden="true"><use href="#i-poll"></use></svg></span><span class="community-index">06</span></div>
+          <h3>Polls<small>方向投票</small></h3>
+          <p>社区投票与方向选择。下一次先锻造哪块拼图，也可以由你投一票。</p>
+          <span class="community-go">参与投票 <svg aria-hidden="true"><use href="#i-arrow"></use></svg></span>
+        </a>
+      </div>
+
+      <div class="policy-bar reveal">
+        <strong>入坊必读</strong>
+        <a href="https://github.com/orgs/Atelier-Official/discussions/1" target="_blank" rel="noopener noreferrer">开张公告</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://github.com/Atelier-Official/.github/blob/main/CODE_OF_CONDUCT.md" target="_blank" rel="noopener noreferrer">工坊公约</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://github.com/Atelier-Official/.github/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">贡献指南</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://github.com/Atelier-Official/.github/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">安全策略</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://github.com/Atelier-Official/.github/blob/main/SUPPORT.md" target="_blank" rel="noopener noreferrer">帮助支持</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== View: 工坊信条 Creed ===== -->
+  <section class="section creed" id="creed">
+    <div class="shell">
+      <div class="creed-shell reveal">
+        <div class="creed-watermark" aria-hidden="true">匠</div>
+        <div class="creed-lines">
+          <div class="creed-mark" aria-hidden="true">「</div>
+          <p class="creed-line"><span class="no">律 · 壹</span>把中二幻想，写成能跑的玩法系统。</p>
+          <p class="creed-line"><span class="no">律 · 贰</span>好看的技能特效是 RPG 的灵魂。</p>
+          <p class="creed-line"><span class="no">律 · 叁</span>顺手的手感是战斗的尊严。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== View: 工坊邀约 Outro ===== -->
+  <section class="outro" id="join">
+    <div class="shell reveal">
+      <svg class="outro-crest" aria-hidden="true"><use href="#i-fan"></use></svg>
+      <h2>下一件作品，<br>或许就从<em>一次讨论</em>开始。</h2>
+      <p>无论你是来聊玩法、提问题，还是分享自己的作品，工坊都欢迎你。也欢迎关注组织，看看五域项目下一次被点亮是什么时候。</p>
+      <div class="outro-actions">
+        <a class="btn btn-primary" href="https://github.com/orgs/Atelier-Official/discussions" target="_blank" rel="noopener noreferrer">进入工坊社区 <svg aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+        <a class="btn btn-ghost" href="https://github.com/Atelier-Official" target="_blank" rel="noopener noreferrer">关注 GitHub 组织 <svg aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ===== Footer ===== -->
+<footer class="site-footer">
+  <div class="shell">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="#atelier" aria-label="回到卷首">
+          <svg class="brand-mark" aria-hidden="true"><use href="#i-fan"></use></svg>
+          <span class="brand-text">
+            <strong>异世界工坊</strong>
+            <small>ATELIER-OFFICIAL</small>
+          </span>
+        </a>
+        <p>Atelier-Official（异世界工坊）专注 Minecraft 服务端玩法系统、核心框架与技能特效。把中二幻想，写成能跑的玩法系统。</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>EXPLORE</h4>
+        <ul>
+          <li><a href="#about">工坊卷宗</a></li>
+          <li><a href="#projects">五域项目</a></li>
+          <li><a href="#community">工坊社区</a></li>
+          <li><a href="#creed">工坊信条</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>COMMUNITY</h4>
+        <ul>
+          <li><a href="https://github.com/orgs/Atelier-Official/discussions" target="_blank" rel="noopener noreferrer">GitHub Discussions</a></li>
+          <li><a href="https://github.com/orgs/Atelier-Official/discussions/1" target="_blank" rel="noopener noreferrer">开张公告</a></li>
+          <li><a href="https://github.com/Atelier-Official/.github/blob/main/CODE_OF_CONDUCT.md" target="_blank" rel="noopener noreferrer">工坊公约</a></li>
+          <li><a href="https://github.com/Atelier-Official/.github/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">贡献指南</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>ATELIER NETWORK</h4>
+        <ul>
+          <li><a href="https://github.com/Atelier-Official" target="_blank" rel="noopener noreferrer">GitHub 组织</a></li>
+          <li><a href="https://github.com/Kaesong-Nan" target="_blank" rel="noopener noreferrer">主理人 Kaesong-Nan</a></li>
+          <li><a href="https://github.com/Atelier-Official/.github" target="_blank" rel="noopener noreferrer">公共配置仓库 .github</a></li>
+          <li><a href="https://github.com/Atelier-Official/Atelier-Official.github.io" target="_blank" rel="noopener noreferrer">本站源码</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 Atelier-Official · 异世界工坊</span>
+      <span>愿你的服务器永不崩溃，愿你的技能永不进入冷却。</span>
+      <a href="#atelier">回到卷首 ↑</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var header = document.querySelector('.site-header');
+
+  /* Header state */
+  function updateHeader() {
+    if (header) header.classList.toggle('is-scrolled', window.scrollY > 24);
+  }
+  updateHeader();
+  window.addEventListener('scroll', updateHeader, { passive: true });
+
+  /* Mobile nav */
+  var navToggle = document.querySelector('.nav-toggle');
+  var nav = document.getElementById('site-nav');
+  if (navToggle && nav && header) {
+    navToggle.addEventListener('click', function () {
+      var open = nav.classList.toggle('is-open');
+      navToggle.setAttribute('aria-expanded', String(open));
+      navToggle.setAttribute('aria-label', open ? '关闭导航菜单' : '打开导航菜单');
+      header.classList.toggle('nav-open', open);
+    });
+    nav.querySelectorAll('a').forEach(function (link) {
+      link.addEventListener('click', function () {
+        nav.classList.remove('is-open');
+        navToggle.setAttribute('aria-expanded', 'false');
+        navToggle.setAttribute('aria-label', '打开导航菜单');
+        header.classList.remove('nav-open');
+      });
+    });
+  }
+
+  /* Theme toggle */
+  var themeBtn = document.querySelector('.theme-toggle');
+  function syncThemeButton() {
+    if (!themeBtn) return;
+    var paper = root.getAttribute('data-theme') === 'paper';
+    var label = themeBtn.querySelector('.theme-label');
+    themeBtn.setAttribute('aria-pressed', String(paper));
+    if (label) label.textContent = paper ? '宣纸' : '墨色';
+  }
+  if (themeBtn) {
+    themeBtn.addEventListener('click', function () {
+      var next = root.getAttribute('data-theme') === 'paper' ? 'obsidian' : 'paper';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('atelier-theme', next); } catch (e) {}
+      syncThemeButton();
+    });
+  }
+  syncThemeButton();
+
+  /* Reveal on scroll */
+  var revealEls = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var revealObserver = new IntersectionObserver(function (entries, observer) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -36px 0px' });
+    revealEls.forEach(function (el) { revealObserver.observe(el); });
+  } else {
+    revealEls.forEach(function (el) { el.classList.add('is-visible'); });
+  }
+
+  /* Project tabs */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.forge-tab'));
+  var panels = Array.prototype.slice.call(document.querySelectorAll('.project-panel'));
+  var countEl = document.querySelector('.forge-count b');
+  var progressEl = document.querySelector('.forge-progress i');
+  var current = 0;
+
+  function selectProject(index, focusTab) {
+    if (!tabs.length) return;
+    var total = tabs.length;
+    index = (index + total) % total;
+    current = index;
+    tabs.forEach(function (tab, i) {
+      var active = i === index;
+      tab.setAttribute('aria-selected', String(active));
+      tab.classList.toggle('is-active', active);
+      tab.tabIndex = active ? 0 : -1;
+      if (active && focusTab) tab.focus();
+    });
+    panels.forEach(function (panel, i) {
+      var active = i === index;
+      panel.hidden = !active;
+      panel.classList.toggle('is-active', active);
+    });
+    if (countEl) countEl.textContent = '0' + (index + 1);
+    if (progressEl) progressEl.style.width = (((index + 1) / total) * 100) + '%';
+  }
+
+  tabs.forEach(function (tab, i) {
+    tab.addEventListener('click', function () { selectProject(i); });
+    tab.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowRight') { e.preventDefault(); selectProject(current + 1, true); }
+      else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') { e.preventDefault(); selectProject(current - 1, true); }
+      else if (e.key === 'Home') { e.preventDefault(); selectProject(0, true); }
+      else if (e.key === 'End') { e.preventDefault(); selectProject(tabs.length - 1, true); }
+    });
+  });
+  selectProject(0);
+
+  /* Scroll spy */
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav-link'));
+  var sections = navLinks.map(function (a) { return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
+  if ('IntersectionObserver' in window && sections.length) {
+    var spyObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          navLinks.forEach(function (a) {
+            a.classList.toggle('is-current', a.getAttribute('href') === '#' + entry.target.id);
+          });
+        }
+      });
+    }, { rootMargin: '-32% 0px -56% 0px', threshold: 0 });
+    sections.forEach(function (sec) { spyObserver.observe(sec); });
+  }
+
+  /* Reduced motion + pointer effects */
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var finePointer = window.matchMedia('(pointer: fine)').matches;
+  var stage = document.querySelector('.hero-stage');
+  var emblemWrap = document.querySelector('.emblem-wrap');
+
+  if (finePointer && !reduceMotion && stage && emblemWrap) {
+    stage.addEventListener('pointermove', function (e) {
+      var rect = stage.getBoundingClientRect();
+      var x = (e.clientX - rect.left) / rect.width - 0.5;
+      var y = (e.clientY - rect.top) / rect.height - 0.5;
+      emblemWrap.style.setProperty('--ry', (x * 10).toFixed(2) + 'deg');
+      emblemWrap.style.setProperty('--rx', (-y * 10).toFixed(2) + 'deg');
+    });
+    stage.addEventListener('pointerleave', function () {
+      emblemWrap.style.setProperty('--ry', '0deg');
+      emblemWrap.style.setProperty('--rx', '0deg');
+    });
+  }
+
+  if (finePointer && !reduceMotion) {
+    var glow = document.createElement('div');
+    glow.className = 'cursor-glow';
+    glow.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(glow);
+    window.addEventListener('pointermove', function (e) {
+      glow.style.transform = 'translate3d(' + e.clientX + 'px,' + e.clientY + 'px,0)';
+      glow.classList.add('is-on');
+    }, { passive: true });
+  }
+
+  var emberHost = document.createElement('div');
+  emberHost.className = 'embers';
+  emberHost.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(emberHost);
+  if (!reduceMotion) {
+    for (var i = 0; i < 22; i++) {
+      var s = document.createElement('span');
+      s.className = 'ember';
+      s.style.left = (Math.random() * 100).toFixed(2) + 'vw';
+      var size = (Math.random() * 2.4 + 1.4).toFixed(1);
+      s.style.width = size + 'px';
+      s.style.height = size + 'px';
+      s.style.animationDuration = (Math.random() * 16 + 12).toFixed(1) + 's';
+      s.style.animationDelay = (-Math.random() * 24).toFixed(1) + 's';
+      s.style.setProperty('--drift', (Math.random() * 120 - 60).toFixed(0) + 'px');
+      if (i % 4 === 0) s.style.background = 'var(--crimson)';
+      emberHost.appendChild(s);
+    }
+  }
+})();
+</script>
+</body>
+</html>
