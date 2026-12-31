@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340" width="1200" height="340" role="img" aria-label="Atelier-Official — 异世界工坊">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#170d0b"/>
+      <stop offset="0.55" stop-color="#2a130f"/>
+      <stop offset="1" stop-color="#150c0a"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#f2a65e" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#f2a65e" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff0c2"/>
+      <stop offset="0.45" stop-color="#edc77f"/>
+      <stop offset="1" stop-color="#b9823b"/>
+    </linearGradient>
+    <linearGradient id="goldLine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#e8c37a" stop-opacity="0"/>
+      <stop offset="0.2" stop-color="#e8c37a" stop-opacity="0.85"/>
+      <stop offset="0.8" stop-color="#e8c37a" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#e8c37a" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d2553b"/>
+      <stop offset="1" stop-color="#7a1f17"/>
+    </linearGradient>
+    <radialGradient id="medal" cx="0.5" cy="0.45" r="0.62">
+      <stop offset="0" stop-color="#4d1e15"/>
+      <stop offset="0.75" stop-color="#2a120e"/>
+      <stop offset="1" stop-color="#190b09"/>
+    </radialGradient>
+    <linearGradient id="fan" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f8e3b4"/>
+      <stop offset="0.55" stop-color="#e9b56f"/>
+      <stop offset="1" stop-color="#b8422e"/>
+    </linearGradient>
+    <filter id="soft" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="20"/>
+    </filter>
+  </defs>
+
+  <style>
+    .petal { transform-box: fill-box; transform-origin: center; animation: drift 7s ease-in-out infinite; }
+    .p1 { animation-duration: 7.5s; animation-delay: .2s; }
+    .p2 { animation-duration: 9s; animation-delay: 1.1s; }
+    .p3 { animation-duration: 8s; animation-delay: .6s; }
+    .p4 { animation-duration: 6.5s; animation-delay: 1.6s; }
+    .p5 { animation-duration: 8.8s; animation-delay: .9s; }
+    .p6 { animation-duration: 7.2s; animation-delay: 2.2s; }
+    .p7 { animation-duration: 9.5s; animation-delay: .4s; }
+    .p8 { animation-duration: 6.8s; animation-delay: 1.4s; }
+    .twinkle { animation: twinkle 3.2s ease-in-out infinite; }
+    .t1 { animation-delay: 0s; }
+    .t2 { animation-delay: .9s; }
+    .t3 { animation-delay: 1.7s; }
+    .t4 { animation-delay: 2.4s; }
+    .sun { animation: breathe 6s ease-in-out infinite; }
+    .ring { animation: spin 60s linear infinite; transform-origin: 1066px 156px; }
+    @keyframes drift { 0%, 100% { transform: translate(0, 0) rotate(0deg); } 50% { transform: translate(6px, -12px) rotate(14deg); } }
+    @keyframes twinkle { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+    @keyframes breathe { 0%, 100% { opacity: .42; } 50% { opacity: .66; } }
+    @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) { .petal, .twinkle, .sun, .ring { animation: none; } }
+  </style>
+
+  <!-- 背景与光晕 -->
+  <rect width="1200" height="340" rx="24" fill="url(#bg)"/>
+  <ellipse cx="610" cy="190" rx="430" ry="150" fill="url(#glow)" opacity="0.28"/>
+  <circle cx="188" cy="170" r="190" fill="#e88a4a" opacity="0.12" filter="url(#soft)"/>
+
+  <!-- 残阳 -->
+  <circle class="sun" cx="1066" cy="156" r="98" fill="url(#sun)" opacity="0.55"/>
+  <circle cx="1066" cy="156" r="98" fill="none" stroke="#e8c37a" stroke-opacity="0.32" stroke-width="1.5"/>
+  <circle class="ring" cx="1066" cy="156" r="115" fill="none" stroke="#e8c37a" stroke-opacity="0.28" stroke-width="1.2" stroke-dasharray="2 8"/>
+
+  <!-- 流云金线 -->
+  <path d="M 336 84 C 470 58, 560 96, 700 76 C 820 60, 900 84, 1020 64" fill="none" stroke="url(#goldLine)" stroke-width="1.5" opacity="0.5"/>
+  <path d="M 0 322 C 300 312, 600 326, 900 316 C 1020 312, 1110 318, 1200 314" fill="none" stroke="#e8c37a" stroke-opacity="0.14" stroke-width="1.2"/>
+
+  <!-- 远山 -->
+  <path d="M0 326 L64 306 L128 316 L198 300 L262 314 L330 303 L398 318 L470 302 L540 316 L612 304 L688 318 L760 303 L832 316 L910 300 L980 315 L1056 302 L1130 316 L1200 304 L1200 340 L0 340 Z" fill="#331811" opacity="0.9"/>
+  <path d="M0 334 L120 322 L250 331 L390 320 L530 332 L670 321 L810 332 L960 321 L1080 331 L1200 324 L1200 340 L0 340 Z" fill="#150b09"/>
+
+  <!-- 花瓣与星屑 -->
+  <g id="petal">
+    <path d="M0 0 C5 -7 14 -7 18 0 C14 7 5 7 0 0 Z" fill="#e58a68"/>
+  </g>
+    <g transform="translate(930 110) rotate(-25) scale(0.6)" opacity="0.5"><use href="#petal" class="petal p1"/></g>
+    <g transform="translate(1120 232) rotate(20) scale(0.5)" opacity="0.45"><use href="#petal" class="petal p2"/></g>
+    <g transform="translate(880 262) rotate(10) scale(0.4)" opacity="0.4"><use href="#petal" class="petal p3"/></g>
+    <g transform="translate(300 54) rotate(15) scale(0.45)" opacity="0.35"><use href="#petal" class="petal p4"/></g>
+    <g transform="translate(1020 58) rotate(40) scale(0.35)" opacity="0.5"><use href="#petal" class="petal p5"/></g>
+    <g transform="translate(770 318) rotate(-15) scale(0.4)" opacity="0.35"><use href="#petal" class="petal p6"/></g>
+    <g transform="translate(58 62) rotate(-30) scale(0.5)" opacity="0.3"><use href="#petal" class="petal p7"/></g>
+    <g transform="translate(1140 42) rotate(10) scale(0.3)" opacity="0.4"><use href="#petal" class="petal p8"/></g>
+  <path id="spark" d="M0 -9 L2 -2 L9 0 L2 2 L0 9 L-2 2 L-9 0 L-2 -2 Z" fill="#f6dc9e"/>
+    <use href="#spark" class="twinkle t1" transform="translate(852 50) scale(0.6)" opacity="0.8"/>
+    <use href="#spark" class="twinkle t2" transform="translate(1164 152) scale(0.45)" opacity="0.7"/>
+    <use href="#spark" class="twinkle t3" transform="translate(332 304) scale(0.35)" opacity="0.5"/>
+    <use href="#spark" class="twinkle t4" transform="translate(706 58) scale(0.4)" opacity="0.6"/>
+
+  <!-- 边框 -->
+  <rect x="10" y="10" width="1180" height="320" rx="18" fill="none" stroke="#e8c37a" stroke-opacity="0.26" stroke-width="1.2"/>
+
+  <!-- 折扇徽记 -->
+  <circle cx="188" cy="170" r="108" fill="none" stroke="#e8c37a" stroke-opacity="0.28" stroke-width="1.5" stroke-dasharray="1 6"/>
+  <circle cx="188" cy="170" r="96" fill="url(#medal)"/>
+  <circle cx="188" cy="170" r="80" fill="none" stroke="#e8c37a" stroke-opacity="0.16" stroke-width="1" stroke-dasharray="3 5"/>
+  <path d="M188 236 L115.3 194 A84 84 0 0 1 260.7 194 Z" fill="url(#fan)"/>
+  <path d="M188 236 L128.6 176.6 M188 236 L146 163.3 M188 236 L166.3 154.9 M188 236 L188 152 M188 236 L209.7 154.9 M188 236 L230 163.3 M188 236 L247.4 176.6" stroke="#4a1711" stroke-opacity="0.5" stroke-width="1.4"/>
+  <path d="M149.9 214 A44 44 0 0 1 226.1 214" fill="none" stroke="#7a2118" stroke-opacity="0.45" stroke-width="1.4"/>
+  <circle cx="188" cy="236" r="7" fill="#f3d08a" stroke="#8c2a1e" stroke-width="1.5"/>
+  <path d="M188 243 v9" stroke="#e8c37a" stroke-width="2"/>
+  <circle cx="188" cy="255" r="3.5" fill="#d2553b" stroke="#e8c37a" stroke-width="1"/>
+  <circle cx="188" cy="170" r="96" fill="none" stroke="url(#gold)" stroke-width="4"/>
+  <circle cx="188" cy="170" r="89" fill="none" stroke="#fff5dd" stroke-opacity="0.14" stroke-width="1"/>
+  <path d="M188 48 l7 8 -7 8 -7 -8 z" fill="#e8c37a"/>
+  <path d="M188 274 l5 6 -5 6 -5 -6 z" fill="#e8c37a" opacity="0.85"/>
+
+  <!-- 文字 -->
+  <text x="346" y="98" font-family="'Courier New', Consolas, monospace" font-size="14" letter-spacing="5" fill="#c99a5b" opacity="0.9">✦ ATELIER FILE · EST. 2026 ✦</text>
+  <text x="342" y="163" font-family="Georgia, 'Times New Roman', serif" font-size="50" font-weight="700" letter-spacing="3" fill="url(#gold)">ATELIER-OFFICIAL</text>
+  <rect x="344" y="183" width="150" height="2" rx="1" fill="url(#goldLine)"/>
+  <text x="344" y="222" font-family="'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', STSong, SimSun, serif" font-size="24" font-weight="600" fill="#f7ead2">异世界工坊 · Minecraft 服务端玩法与视觉框架</text>
+  <text x="346" y="255" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="17" letter-spacing="1.5" fill="#d9b48a">Aetheris · Octant · Veyra · Scoria · Gestalt</text>
+  <text x="344" y="296" font-family="'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', STSong, SimSun, serif" font-size="21" fill="#efcf9a" opacity="0.95">「 把中二幻想，写成能跑的玩法系统。 」</text>
+</svg>
