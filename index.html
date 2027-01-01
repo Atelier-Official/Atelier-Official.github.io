@@ -944,6 +944,22 @@ main, .site-footer { position: relative; z-index: 1; }
 }
 .community-go svg { width: 13px; height: 13px; transition: transform 0.25s ease; }
 .community-card:hover .community-go svg { transform: translate(3px, -3px); }
+.community-contact {
+  display: grid;
+  grid-template-columns: 1fr 260px;
+  gap: 28px;
+  align-items: center;
+  margin-top: 24px;
+  padding: 28px;
+  border: 1px solid var(--card-border);
+  border-radius: 18px;
+  background: var(--card-bg);
+}
+.community-contact-copy h3 { margin: 0; font-family: var(--font-serif); font-size: 22px; font-weight: 700; }
+.community-contact-copy h3 small { display: block; margin-top: 6px; color: var(--gold); font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.12em; }
+.community-contact-copy p:last-child { margin: 12px 0 0; color: var(--muted); font-size: 13.5px; line-height: 1.75; }
+.qq-card { margin: 0; justify-self: center; }
+.qq-card img { width: 230px; border-radius: 22px; }
 .policy-bar {
   display: flex;
   flex-wrap: wrap;
@@ -1244,6 +1260,8 @@ main, .site-footer { position: relative; z-index: 1; }
   .forge-foot { flex-wrap: wrap; }
   .community-grid { grid-template-columns: 1fr; }
   .community-card { min-height: 0; }
+  .community-contact { grid-template-columns: 1fr; gap: 18px; padding: 22px; }
+  .qq-card img { width: 210px; }
   .creed-shell { padding: 70px 0; }
   .outro { padding: 84px 0 70px; }
   .footer-grid { grid-template-columns: 1fr 1fr; gap: 30px 24px; }
@@ -1262,10 +1280,7 @@ main, .site-footer { position: relative; z-index: 1; }
 <!-- ===== SVG sprite ===== -->
 <svg class="svg-sprite" aria-hidden="true" focusable="false" width="0" height="0">
   <symbol id="i-fan" viewBox="0 0 64 64">
-    <path d="M32 51 10.5 39.8A24.5 24.5 0 0 1 53.5 39.8Z" fill="currentColor" fill-opacity=".16" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
-    <path d="M32 51 16 34.5M32 51 21.6 29.4M32 51 28.4 26.6M32 51 35.6 26.6M32 51 42.4 29.4M32 51 48 34.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-    <circle cx="32" cy="51" r="3" fill="currentColor"/>
-    <path d="M32 10l3.2 4.3L32 18.6 28.8 14.3Z" fill="currentColor"/>
+    <image href="data:image/png;base64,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" width="64" height="64"/>
   </symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24">
     <path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
@@ -1368,7 +1383,7 @@ main, .site-footer { position: relative; z-index: 1; }
       <div class="hero-stage" aria-hidden="false">
         <div class="emblem-glow" aria-hidden="true"></div>
         <div class="emblem-wrap">
-          <svg class="emblem" viewBox="0 0 560 560" role="img" aria-label="异世界工坊赤金折扇徽记">
+          <svg class="emblem" viewBox="0 0 560 560" role="img" aria-label="异世界工坊 A 徽章">
             <defs>
               <radialGradient id="eg-halo" cx="50%" cy="50%" r="50%">
                 <stop offset="0" stop-color="#d2553b" stop-opacity=".32"/>
@@ -1423,14 +1438,7 @@ main, .site-footer { position: relative; z-index: 1; }
             <circle cx="280" cy="272" r="175" fill="none" stroke="url(#eg-gold)" stroke-opacity=".36" stroke-width="1.4" stroke-dasharray="3 6"/>
 
             <g transform="translate(280 392) scale(1.82) translate(-188 -236)">
-              <circle cx="188" cy="170" r="96" fill="url(#eg-medal)"/>
-              <circle cx="188" cy="170" r="80" fill="none" stroke="#e8c37a" stroke-opacity=".22" stroke-width="1" stroke-dasharray="3 5"/>
-              <path d="M188 236 L115.3 194 A84 84 0 0 1 260.7 194 Z" fill="url(#eg-fan)"/>
-              <path d="M188 236 L128.6 176.6 M188 236 L146 163.3 M188 236 L166.3 154.9 M188 236 L188 152 M188 236 L209.7 154.9 M188 236 L230 163.3 M188 236 L247.4 176.6" stroke="#4a1711" stroke-opacity=".55" stroke-width="1.4"/>
-              <path d="M149.9 214 A44 44 0 0 1 226.1 214" fill="none" stroke="#7a2118" stroke-opacity=".5" stroke-width="1.4"/>
-              <circle cx="188" cy="236" r="7" fill="#f3d08a" stroke="#8c2a1e" stroke-width="1.5"/>
-              <path d="M188 243 v9" stroke="#e8c37a" stroke-width="2"/>
-              <circle cx="188" cy="255" r="3.5" fill="#d2553b" stroke="#e8c37a" stroke-width="1"/>
+              <image href="assets/emblem-medallion.png" x="85.7" y="67.7" width="204.6" height="204.6" />
               <circle cx="188" cy="170" r="96" fill="none" stroke="url(#eg-gold)" stroke-width="4"/>
               <circle cx="188" cy="170" r="89" fill="none" stroke="#fff5dd" stroke-opacity=".15" stroke-width="1"/>
               <path d="M188 44 l8 9 -8 9 -8 -9 z" fill="#e8c37a"/>
@@ -1662,7 +1670,7 @@ main, .site-footer { position: relative; z-index: 1; }
       <header class="section-head reveal">
         <p class="section-kicker">03 / 社区 · DISCUSSIONS</p>
         <h2 class="section-title">工坊的门，<em>向造物者敞开</em></h2>
-        <p class="section-desc">公告、想法、提问与作品分享，都欢迎来 GitHub Discussions。六个分区各司其位，先选一个想聊的方向。</p>
+        <p class="section-desc">公告、想法、提问与作品分享，都欢迎来 GitHub Discussions，也可以扫码加入工坊 QQ 群。六个分区各司其位，先选一个想聊的方向。</p>
       </header>
 
       <div class="community-grid">
@@ -1707,6 +1715,17 @@ main, .site-footer { position: relative; z-index: 1; }
           <p>社区投票与方向选择。下一次先锻造哪块拼图，也可以由你投一票。</p>
           <span class="community-go">参与投票 <svg aria-hidden="true"><use href="#i-arrow"></use></svg></span>
         </a>
+      </div>
+
+      <div class="community-contact reveal">
+        <div class="community-contact-copy">
+          <p class="section-kicker">07 / QQ GROUP</p>
+          <h3>工坊 QQ 群<small>1140561126</small></h3>
+          <p>扫码加入 Atelier Official · 异世界工坊 QQ 群，玩法、作品与实机表现可以直接在这里聊。</p>
+        </div>
+        <figure class="qq-card">
+          <img src="assets/qq-group.png" alt="Atelier Official · 异世界工坊 QQ 群二维码，群号 1140561126" />
+        </figure>
       </div>
 
       <div class="policy-bar reveal">
@@ -1757,7 +1776,7 @@ main, .site-footer { position: relative; z-index: 1; }
           <div class="journal-dot" aria-hidden="true"></div>
           <div class="journal-card">
             <h3>分享卡片与站点自检上线</h3>
-            <p>官网补齐 Open Graph、Twitter Card 与 Organization 结构化数据，启用 1200×630 赤金折扇分享封面；GitHub Actions 自动检查元数据、本地资源与链接。</p>
+            <p>官网补齐 Open Graph、Twitter Card 与 Organization 结构化数据，启用 1200×630 赤金 A 徽章分享封面；GitHub Actions 自动检查元数据、本地资源与链接。</p>
           </div>
         </article>
 
@@ -1797,7 +1816,7 @@ main, .site-footer { position: relative; z-index: 1; }
           </details>
           <details class="faq-item">
             <summary>为什么官网没有公开邮箱？</summary>
-            <p>为了保护隐私并避免垃圾邮件，工坊不公开个人邮箱。日常交流统一使用 GitHub Discussions；安全问题请走私密漏洞报告。</p>
+            <p>为了保护隐私并避免垃圾邮件，工坊不公开个人邮箱。日常交流可使用 GitHub Discussions 或 QQ 群；安全问题请走私密漏洞报告。</p>
           </details>
           <details class="faq-item">
             <summary>遇到 Bug、想法或安全问题该去哪里？</summary>
@@ -1876,6 +1895,7 @@ main, .site-footer { position: relative; z-index: 1; }
         <h3>COMMUNITY</h3>
         <ul>
           <li><a href="https://github.com/orgs/Atelier-Official/discussions" target="_blank" rel="noopener noreferrer">GitHub Discussions</a></li>
+          <li>QQ 群：1140561126</li>
           <li><a href="https://github.com/orgs/Atelier-Official/discussions/1" target="_blank" rel="noopener noreferrer">开张公告</a></li>
           <li><a href="https://github.com/Atelier-Official/.github/blob/main/CODE_OF_CONDUCT.md" target="_blank" rel="noopener noreferrer">工坊公约</a></li>
           <li><a href="https://github.com/Atelier-Official/.github/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">贡献指南</a></li>

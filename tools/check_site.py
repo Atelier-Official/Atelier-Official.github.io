@@ -28,9 +28,11 @@ REQUIRED_FILES = (
     "sitemap.xml",
     ".nojekyll",
     "assets/favicon.svg",
+    "assets/emblem-medallion.png",
     "assets/org-hero.svg",
     "assets/og-cover.svg",
     "assets/og-cover.png",
+    "assets/qq-group.png",
 )
 PUBLIC_TEXT_FILES = (
     "index.html",
