@@ -844,6 +844,8 @@ main, .site-footer { position: relative; z-index: 1; }
 .project-facts b { display: block; color: var(--text); font-size: 13.5px; font-weight: 500; line-height: 1.55; }
 .project-facts code { font-family: var(--font-mono); font-size: 0.92em; color: var(--gold); }
 .tag-row { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 24px; }
+.project-link { position: relative; z-index: 1; margin: 18px 0 0; }
+.project-link .faq-cta { margin-top: 0; color: var(--project-accent); }
 .tag {
   display: inline-block;
   padding: 5px 11px;
@@ -1466,11 +1468,11 @@ main, .site-footer { position: relative; z-index: 1; }
       <div class="about-grid">
         <div class="about-copy reveal">
           <p class="lead">Atelier-Official（异世界工坊）是 <mark>Kaesong-Nan</mark> 的 Minecraft 服务端工作室。</p>
-          <p>我们专注把「异世界」的设定做成能编译、能运行的玩法系统：从核心框架库、五维属性与装备，到契约玩法、异火体系，再到技能动作与特效表现。</p>
+          <p>我们专注把「异世界」的设定做成能编译、能运行的玩法系统：从开源框架 Octant（诸天承典）、五维属性与装备，到契约玩法、异火体系，再到技能动作与特效表现。</p>
           <p>在工坊里，一套 46 骨骨架可以同时驱动技能、时装与特效，一份设计文档会一路走向可运行的插件与客户端渲染。幻想不是装饰，是工程图纸的第一行。</p>
           <div class="about-pillars">
             <span class="pillar">服务端玩法系统</span>
-            <span class="pillar">核心框架库</span>
+            <span class="pillar">开源框架 Octant</span>
             <span class="pillar">技能动作与特效</span>
             <span class="pillar">视觉与手感</span>
           </div>
@@ -1507,7 +1509,7 @@ main, .site-footer { position: relative; z-index: 1; }
               <span class="idx">壹</span><span class="name">Aetheris</span><span class="cn">以太本源</span>
             </button>
             <button class="forge-tab" type="button" role="tab" id="tab-octant" aria-controls="panel-octant" aria-selected="false" tabindex="-1" data-project="octant" style="--project-accent:#7cc4b2">
-              <span class="idx">贰</span><span class="name">Octant</span><span class="cn">核心框架库</span>
+              <span class="idx">贰</span><span class="name">Octant</span><span class="cn">诸天承典</span>
             </button>
             <button class="forge-tab" type="button" role="tab" id="tab-veyra" aria-controls="panel-veyra" aria-selected="false" tabindex="-1" data-project="veyra" style="--project-accent:#de8ea0">
               <span class="idx">叁</span><span class="name">Veyra</span><span class="cn">本源之契</span>
@@ -1556,17 +1558,18 @@ main, .site-footer { position: relative; z-index: 1; }
                     <circle cx="50" cy="50" r="7" fill="currentColor" fill-opacity=".2" stroke-width="1.6"/>
                   </svg>
                 </div>
-                <span class="project-status">私有开发中</span>
+                <span class="project-status">MIT 开源 · v1.3.0</span>
               </div>
-              <p class="project-kicker">PROJECT 02 · 底层能力与公共模块</p>
-              <h3 class="project-title">Octant <span>核心框架库</span></h3>
-              <p class="project-desc">收拢可复用的底层能力与公共模块，为工坊的其余项目提供统一底座。把重复的轮子磨成可靠的轴承，让上层玩法专注于「好玩」本身。</p>
+              <p class="project-kicker">PROJECT 02 · 模块化 Minecraft 服务端插件框架 SDK</p>
+              <h3 class="project-title">Octant <span>诸天承典</span></h3>
+              <p class="project-desc">面向 Paper / Spigot 的模块化服务端插件开发框架：17 个可独立启停模块覆盖技能管线、物品与属性、事务与读条、界面与展示、数据包/资源包与动画时间线。以 MIT License 开源，欢迎服主与插件开发者使用、反馈与贡献。</p>
               <ul class="project-facts">
-                <li><span>定位</span><b>核心框架库</b></li>
-                <li><span>职责</span><b>底层能力 · 公共模块</b></li>
-                <li><span>服务对象</span><b>工坊全系项目</b></li>
+                <li><span>平台</span><b>Paper / Spigot 1.21.11 / 26.3</b></li>
+                <li><span>架构</span><b>17 个可独立启停模块</b></li>
+                <li><span>许可</span><b>MIT License · 开源</b></li>
               </ul>
-              <div class="tag-row"><span class="tag">核心库</span><span class="tag">公共模块</span><span class="tag">统一底座</span></div>
+              <p class="project-link"><a class="faq-cta" href="https://github.com/Atelier-Official/Octant" target="_blank" rel="noopener noreferrer">前往 GitHub 查看 Octant <svg aria-hidden="true"><use href="#i-arrow"></use></svg></a></p>
+              <div class="tag-row"><span class="tag">开源</span><span class="tag">框架 SDK</span><span class="tag">技能管线</span><span class="tag">Paper / Spigot</span></div>
             </div>
 
             <div class="project-panel" id="panel-veyra" role="tabpanel" aria-labelledby="tab-veyra" data-project="veyra" style="--project-accent:#de8ea0" hidden>
@@ -1648,7 +1651,7 @@ main, .site-footer { position: relative; z-index: 1; }
           <span class="forge-count">第 <b>01</b> / 05 域</span>
           <span class="forge-progress" aria-hidden="true"><i></i></span>
         </div>
-        <p class="forge-note">以上为工坊原创项目，私有项目暂不提供公开仓库访问。</p>
+        <p class="forge-note">以上为工坊原创项目；Octant（诸天承典）已以 MIT License 开源，其余项目暂不提供公开仓库访问。</p>
       </div>
     </div>
   </section>
@@ -1732,6 +1735,15 @@ main, .site-footer { position: relative; z-index: 1; }
 
       <div class="journal-list">
         <article class="journal-item reveal" style="--delay:0ms">
+          <div class="journal-meta"><span class="journal-date">2027.01.01</span><span class="journal-tag">开源</span></div>
+          <div class="journal-dot" aria-hidden="true"></div>
+          <div class="journal-card">
+            <h3>Octant（诸天承典）v1.3.0 开源首发</h3>
+            <p>核心框架 Octant 以 MIT License 在 <a href="https://github.com/Atelier-Official/Octant" target="_blank" rel="noopener noreferrer">Atelier-Official/Octant</a> 开源，17 个模块、613 条单测与双版本线预构建产物同步公开；欢迎服主与插件开发者使用、反馈与贡献。</p>
+          </div>
+        </article>
+
+        <article class="journal-item reveal" style="--delay:90ms">
           <div class="journal-meta"><span class="journal-date">2027.01.01</span><span class="journal-tag">启幕</span></div>
           <div class="journal-dot" aria-hidden="true"></div>
           <div class="journal-card">
@@ -1740,7 +1752,7 @@ main, .site-footer { position: relative; z-index: 1; }
           </div>
         </article>
 
-        <article class="journal-item reveal" style="--delay:90ms">
+        <article class="journal-item reveal" style="--delay:180ms">
           <div class="journal-meta"><span class="journal-date">2027.01.01</span><span class="journal-tag">站点</span></div>
           <div class="journal-dot" aria-hidden="true"></div>
           <div class="journal-card">
@@ -1749,12 +1761,12 @@ main, .site-footer { position: relative; z-index: 1; }
           </div>
         </article>
 
-        <article class="journal-item reveal" style="--delay:180ms">
+        <article class="journal-item reveal" style="--delay:270ms">
           <div class="journal-meta"><span class="journal-date">进行中</span><span class="journal-tag">五域</span></div>
           <div class="journal-dot" aria-hidden="true"></div>
           <div class="journal-card">
             <h3>五域项目持续锻造</h3>
-            <p>Aetheris · 以太本源、Octant · 核心框架库、Veyra · 本源之契、Scoria · 异火与 Gestalt · 御形众影按各自路线推进；里程碑将先在本日志与 Announcements 公布。</p>
+            <p>Aetheris · 以太本源、Octant · 诸天承典（已开源）、Veyra · 本源之契、Scoria · 异火与 Gestalt · 御形众影按各自路线推进；里程碑将先在本日志与 Announcements 公布。</p>
           </div>
         </article>
       </div>
@@ -1777,11 +1789,11 @@ main, .site-footer { position: relative; z-index: 1; }
         <div class="faq-list reveal">
           <details class="faq-item">
             <summary>Atelier-Official 是什么？</summary>
-            <p>Atelier-Official（异世界工坊）是 Kaesong-Nan 的 Minecraft 服务端工作室，专注把「异世界」的设定做成能编译、能运行的玩法系统，覆盖核心框架、五维属性与装备、契约玩法、异火体系以及技能动作与特效。</p>
+            <p>Atelier-Official（异世界工坊）是 Kaesong-Nan 的 Minecraft 服务端工作室，专注把「异世界」的设定做成能编译、能运行的玩法系统，覆盖开源框架 Octant（诸天承典）、五维属性与装备、契约玩法、异火体系以及技能动作与特效。</p>
           </details>
           <details class="faq-item">
             <summary>目前有哪些公开内容？</summary>
-            <p>官网、组织主页、公共配置仓库与 GitHub Discussions 是公开的；五域项目仍在持续开发，暂不提供公开仓库访问。正式发布与获取方式会在 Announcements 分区公布。</p>
+            <p>官网、组织主页、公共配置仓库与 GitHub Discussions 是公开的；核心框架 <a href="https://github.com/Atelier-Official/Octant" target="_blank" rel="noopener noreferrer">Octant（诸天承典）</a> 已以 MIT License 开源（v1.3.0），其余项目仍在持续开发。更多发布动态会在 Announcements 分区公布。</p>
           </details>
           <details class="faq-item">
             <summary>为什么官网没有公开邮箱？</summary>
