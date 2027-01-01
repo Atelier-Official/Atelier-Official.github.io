@@ -1,0 +1,39 @@
+name: Apply site SEO metadata
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/apply_seo.py'
+      - '.github/workflows/site-seo-patch.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Apply idempotent head metadata patch
+        run: python tools/apply_seo.py
+
+      - name: Commit updated index.html when changed
+        run: |
+          if git diff --quiet -- index.html; then
+            echo "index.html already up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          git commit -m "feat(site): add social cards and Organization JSON-LD"
+          git push
