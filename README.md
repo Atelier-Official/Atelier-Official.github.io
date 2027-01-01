@@ -19,9 +19,12 @@ Atelier-Official 组织的独立 GitHub Pages 首页。
 | `assets/og-cover.svg` | 1200×630 社交分享封面源文件 |
 | `assets/og-cover.png` | 由工作流从 SVG 渲染出的分享封面（1200×630 PNG） |
 | `tools/render-og.sh` | 本地渲染分享封面的脚本（`rsvg-convert` + 思源黑体） |
-| `tools/check_site.py` | 站点健康检查：必需文件、OG 尺寸、公开联系方式、SEO 字段、JSON-LD、日志/FAQ 区块、本地链接锚点、robots/sitemap 与外部链接 |
+| `tools/check_site.py` | 站点健康检查：必需文件、OG 尺寸、公开联系方式、SEO 字段、JSON-LD、日志/FAQ 区块、本地链接锚点、favicon、404 页面约定、robots/sitemap 与外部链接 |
+| `.htmlvalidate.json` | HTML 格式校验配置（`html-validate`，关闭纯风格规则 `void-style`） |
+| `.markdownlint.json` | Markdown 格式校验配置（关闭行长度规则 `MD013`） |
+| `lighthouserc.json` | Lighthouse CI 配置：线上站点性能 / 无障碍 / 最佳实践 / SEO 断言与报告输出 |
 | `.github/workflows/render-og.yml` | 当 `og-cover.svg` 变化时自动渲染并提交 `og-cover.png` |
-| `.github/workflows/site-checks.yml` | 推送、PR、每周定时与手动触发的站点检查 |
+| `.github/workflows/site-checks.yml` | 推送、PR、每周定时与手动触发的站点质量检查（资源与链接、HTML/Markdown 格式、定时 Lighthouse） |
 | `robots.txt` / `sitemap.xml` | 基础搜索引擎配置 |
 | `.nojekyll` | 关闭 Jekyll 处理，原样发布静态文件 |
 | `LICENSE` | MIT 许可证 |
@@ -38,7 +41,8 @@ Atelier-Official 组织的独立 GitHub Pages 首页。
 - 直接修改 `index.html` 并推送到 `main`，GitHub Pages 会自动重新发布。
 - 修改分享封面源文件 `assets/og-cover.svg` 后，工作流会自动生成并提交 `assets/og-cover.png`；本地等效命令为 `bash tools/render-og.sh`。
 - 本地校验：`python tools/check_site.py`；仅做离线校验时加 `--no-external`。
-- GitHub Actions 中的 `Site checks` 会在推送、PR、每周一与手动触发时运行同一脚本。
+- 本地格式校验：`npx --yes html-validate@11.29.0 index.html 404.html` 与 `npx --yes markdownlint-cli2@0.25.0 "**/*.md"`。
+- GitHub Actions 中的 `Site checks` 会在推送、PR 与手动触发时运行站点检查（含外部链接、favicon、404 与格式校验）；每周一 03:17 UTC 额外运行 Lighthouse CI 审核线上站点（性能 ≥ 90、无障碍 ≥ 95、最佳实践 ≥ 90、SEO ≥ 95），报告作为构建产物保留 14 天。也可在 Actions 页面手动运行 `Site checks` 触发完整检查。
 
 ## 许可
 

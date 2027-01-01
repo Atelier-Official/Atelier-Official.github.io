@@ -6,22 +6,31 @@ on:
     paths:
       - 'index.html'
       - '404.html'
+      - 'README.md'
       - 'assets/**'
       - 'robots.txt'
       - 'sitemap.xml'
       - 'tools/check_site.py'
+      - '.htmlvalidate.json'
+      - '.markdownlint.json'
+      - 'lighthouserc.json'
       - '.github/workflows/site-checks.yml'
   pull_request:
     paths:
       - 'index.html'
       - '404.html'
+      - 'README.md'
       - 'assets/**'
       - 'robots.txt'
       - 'sitemap.xml'
       - 'tools/check_site.py'
+      - '.htmlvalidate.json'
+      - '.markdownlint.json'
+      - 'lighthouserc.json'
       - '.github/workflows/site-checks.yml'
   schedule:
-    - cron: '0 3 * * 1'
+    # Every Monday at 03:17 UTC (11:17 UTC+8): check links, format, and Lighthouse.
+    - cron: '17 3 * * 1'
   workflow_dispatch:
 
 permissions:
@@ -30,6 +39,7 @@ permissions:
 jobs:
   verify-site:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -39,5 +49,51 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Validate metadata, local assets and links
+      - name: Validate metadata, local assets, favicon, 404 and links
         run: python tools/check_site.py
+
+  format-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Validate HTML
+        run: npx --yes html-validate@11.29.0 index.html 404.html
+
+      - name: Lint Markdown
+        run: npx --yes markdownlint-cli2@0.25.0 "**/*.md"
+
+  lighthouse:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install Lighthouse CI
+        run: npm install -g @lhci/cli@0.18.0
+
+      - name: Run Lighthouse against the live site
+        run: lhci autorun --config=./lighthouserc.json
+
+      - name: Upload Lighthouse report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse-report
+          path: .lighthouseci
+          if-no-files-found: ignore
+          retention-days: 14

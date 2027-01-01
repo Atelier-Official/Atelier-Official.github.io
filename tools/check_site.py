@@ -116,6 +116,7 @@ def check_local_links(page_path: Path, collector: PageCollector, errors: list[st
 
 def check_external(url: str, timeout: float = 15.0) -> tuple[bool, str]:
     headers = {"User-Agent": "Atelier-Site-Checker/1.0 (+https://atelier-official.github.io/)"}
+    last = "unknown error"
     for attempt in range(2):
         for method in ("HEAD", "GET"):
             req = Request(url, method=method, headers=headers)
@@ -241,10 +242,38 @@ def main() -> int:
             errors.append(f"index.html: invalid JSON-LD: {exc}")
 
     check_local_links(ROOT / "index.html", index, errors)
+
+    def has_favicon_link(collector: PageCollector) -> bool:
+        return any(
+            tag == "link"
+            and "icon" in rel.lower().split()
+            and raw.strip() in ("assets/favicon.svg", "/assets/favicon.svg", "./assets/favicon.svg")
+            for tag, _attr, raw, rel in collector.links
+        )
+
+    if not has_favicon_link(index):
+        errors.append("index.html: missing favicon link to assets/favicon.svg")
+
+    favicon_path = ROOT / "assets/favicon.svg"
+    if favicon_path.exists() and "<svg" not in favicon_path.read_text(encoding="utf-8", errors="replace").lower():
+        errors.append("assets/favicon.svg: not a valid SVG document")
+
     if page_404 is not None:
+        html_404 = (ROOT / "404.html").read_text(encoding="utf-8")
         check_local_links(ROOT / "404.html", page_404, errors)
-        if "404" not in (ROOT / "404.html").read_text(encoding="utf-8"):
+        if "404" not in html_404:
             errors.append("404.html: page does not mention 404")
+        if not has_favicon_link(page_404):
+            errors.append("404.html: missing favicon link to assets/favicon.svg")
+        if page_404.meta.get("robots", "").lower() != "noindex":
+            errors.append("404.html: expected meta robots noindex")
+        if not any(
+            tag == "a"
+            and attr == "href"
+            and raw.strip() in ("/", "./", "index.html", "./index.html")
+            for tag, attr, raw, _rel in page_404.links
+        ):
+            errors.append("404.html: missing link back to home page")
 
     robots = (ROOT / "robots.txt").read_text(encoding="utf-8") if (ROOT / "robots.txt").exists() else ""
     if "Sitemap:" not in robots:
