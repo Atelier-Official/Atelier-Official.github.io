@@ -1021,7 +1021,7 @@ main, .site-footer { position: relative; z-index: 1; }
 .site-footer { padding: 56px 0 26px; border-top: 1px solid var(--line); background: var(--bg-soft); }
 .footer-grid { display: grid; grid-template-columns: 1.5fr 0.9fr 1fr 1.1fr; gap: 36px; }
 .footer-brand p { max-width: 26em; margin: 16px 0 0; color: var(--faint); font-size: 13px; line-height: 1.8; }
-.footer-col h4 { margin: 4px 0 16px; color: var(--gold); font-family: var(--font-mono); font-size: 10.5px; font-weight: 500; letter-spacing: 0.2em; }
+.footer-col h3 { margin: 4px 0 16px; color: var(--gold); font-family: var(--font-mono); font-size: 10.5px; font-weight: 500; letter-spacing: 0.2em; }
 .footer-col ul { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
 .footer-col a { color: var(--muted); font-size: 13px; text-decoration: none; transition: color 0.2s ease; }
 .footer-col a:hover { color: var(--gold); }
@@ -1305,7 +1305,7 @@ main, .site-footer { position: relative; z-index: 1; }
 <!-- ===== Header ===== -->
 <header class="site-header">
   <div class="nav-shell">
-    <a class="brand" href="#atelier" aria-label="Atelier-Official 异世界工坊 · 回到卷首">
+    <a class="brand" href="#atelier">
       <svg class="brand-mark" aria-hidden="true"><use href="#i-fan"></use></svg>
       <span class="brand-text">
         <strong>异世界工坊</strong>
@@ -1356,7 +1356,7 @@ main, .site-footer { position: relative; z-index: 1; }
           <a class="btn btn-primary" href="#projects">展开五域 <svg aria-hidden="true"><use href="#i-arrow"></use></svg></a>
           <a class="btn btn-ghost" href="https://github.com/orgs/Atelier-Official/discussions" target="_blank" rel="noopener noreferrer">走进工坊社区 <svg aria-hidden="true"><use href="#i-arrow"></use></svg></a>
         </div>
-        <div class="hero-meta" aria-label="工坊关键词">
+        <div class="hero-meta">
           <span>Minecraft 服务端</span>
           <span>RPG 玩法系统</span>
           <span>技能动作与特效</span>
@@ -1468,7 +1468,7 @@ main, .site-footer { position: relative; z-index: 1; }
           <p class="lead">Atelier-Official（异世界工坊）是 <mark>Kaesong-Nan</mark> 的 Minecraft 服务端工作室。</p>
           <p>我们专注把「异世界」的设定做成能编译、能运行的玩法系统：从核心框架库、五维属性与装备，到契约玩法、异火体系，再到技能动作与特效表现。</p>
           <p>在工坊里，一套 46 骨骨架可以同时驱动技能、时装与特效，一份设计文档会一路走向可运行的插件与客户端渲染。幻想不是装饰，是工程图纸的第一行。</p>
-          <div class="about-pillars" aria-label="工坊专注方向">
+          <div class="about-pillars">
             <span class="pillar">服务端玩法系统</span>
             <span class="pillar">核心框架库</span>
             <span class="pillar">技能动作与特效</span>
@@ -1521,7 +1521,7 @@ main, .site-footer { position: relative; z-index: 1; }
           </div>
 
           <div class="forge-stage">
-            <article class="project-panel" id="panel-aetheris" role="tabpanel" aria-labelledby="tab-aetheris" data-project="aetheris" style="--project-accent:#e8c37a">
+            <div class="project-panel" id="panel-aetheris" role="tabpanel" aria-labelledby="tab-aetheris" data-project="aetheris" style="--project-accent:#e8c37a">
               <span class="stage-index" aria-hidden="true">01</span>
               <div class="panel-top">
                 <div class="project-glyph" aria-hidden="true">
@@ -1543,9 +1543,9 @@ main, .site-footer { position: relative; z-index: 1; }
                 <li><span>核心</span><b>五维属性 · 装备系统</b></li>
               </ul>
               <div class="tag-row"><span class="tag">API</span><span class="tag">五维属性</span><span class="tag">装备</span><span class="tag">1.21.11</span></div>
-            </article>
+            </div>
 
-            <article class="project-panel" id="panel-octant" role="tabpanel" aria-labelledby="tab-octant" data-project="octant" style="--project-accent:#7cc4b2" hidden>
+            <div class="project-panel" id="panel-octant" role="tabpanel" aria-labelledby="tab-octant" data-project="octant" style="--project-accent:#7cc4b2" hidden>
               <span class="stage-index" aria-hidden="true">02</span>
               <div class="panel-top">
                 <div class="project-glyph" aria-hidden="true">
@@ -1567,9 +1567,9 @@ main, .site-footer { position: relative; z-index: 1; }
                 <li><span>服务对象</span><b>工坊全系项目</b></li>
               </ul>
               <div class="tag-row"><span class="tag">核心库</span><span class="tag">公共模块</span><span class="tag">统一底座</span></div>
-            </article>
+            </div>
 
-            <article class="project-panel" id="panel-veyra" role="tabpanel" aria-labelledby="tab-veyra" data-project="veyra" style="--project-accent:#de8ea0" hidden>
+            <div class="project-panel" id="panel-veyra" role="tabpanel" aria-labelledby="tab-veyra" data-project="veyra" style="--project-accent:#de8ea0" hidden>
               <span class="stage-index" aria-hidden="true">03</span>
               <div class="panel-top">
                 <div class="project-glyph" aria-hidden="true">
@@ -1592,9 +1592,9 @@ main, .site-footer { position: relative; z-index: 1; }
                 <li><span>推进中</span><b>规则 · 流程 · 系统细节</b></li>
               </ul>
               <div class="tag-row"><span class="tag">契约</span><span class="tag">玩法设计</span><span class="tag">规则流程</span></div>
-            </article>
+            </div>
 
-            <article class="project-panel" id="panel-scoria" role="tabpanel" aria-labelledby="tab-scoria" data-project="scoria" style="--project-accent:#f07a4a" hidden>
+            <div class="project-panel" id="panel-scoria" role="tabpanel" aria-labelledby="tab-scoria" data-project="scoria" style="--project-accent:#f07a4a" hidden>
               <span class="stage-index" aria-hidden="true">04</span>
               <div class="panel-top">
                 <div class="project-glyph" aria-hidden="true">
@@ -1615,9 +1615,9 @@ main, .site-footer { position: relative; z-index: 1; }
                 <li><span>打磨中</span><b>机制 · 表现 · 落地细节</b></li>
               </ul>
               <div class="tag-row"><span class="tag">异火</span><span class="tag">机制设计</span><span class="tag">视觉表现</span></div>
-            </article>
+            </div>
 
-            <article class="project-panel" id="panel-gestalt" role="tabpanel" aria-labelledby="tab-gestalt" data-project="gestalt" style="--project-accent:#a99af5" hidden>
+            <div class="project-panel" id="panel-gestalt" role="tabpanel" aria-labelledby="tab-gestalt" data-project="gestalt" style="--project-accent:#a99af5" hidden>
               <span class="stage-index" aria-hidden="true">05</span>
               <div class="panel-top">
                 <div class="project-glyph" aria-hidden="true">
@@ -1640,7 +1640,7 @@ main, .site-footer { position: relative; z-index: 1; }
                 <li><span>驱动</span><b>技能 · 时装 · 特效</b></li>
               </ul>
               <div class="tag-row"><span class="tag">46 骨</span><span class="tag">技能动作</span><span class="tag">特效</span><span class="tag">时装</span></div>
-            </article>
+            </div>
           </div>
         </div>
 
@@ -1838,7 +1838,7 @@ main, .site-footer { position: relative; z-index: 1; }
   <div class="shell">
     <div class="footer-grid">
       <div class="footer-brand">
-        <a class="brand" href="#atelier" aria-label="回到卷首">
+        <a class="brand" href="#atelier">
           <svg class="brand-mark" aria-hidden="true"><use href="#i-fan"></use></svg>
           <span class="brand-text">
             <strong>异世界工坊</strong>
@@ -1849,7 +1849,7 @@ main, .site-footer { position: relative; z-index: 1; }
       </div>
 
       <div class="footer-col">
-        <h4>EXPLORE</h4>
+        <h3>EXPLORE</h3>
         <ul>
           <li><a href="#about">工坊卷宗</a></li>
           <li><a href="#projects">五域项目</a></li>
@@ -1861,7 +1861,7 @@ main, .site-footer { position: relative; z-index: 1; }
       </div>
 
       <div class="footer-col">
-        <h4>COMMUNITY</h4>
+        <h3>COMMUNITY</h3>
         <ul>
           <li><a href="https://github.com/orgs/Atelier-Official/discussions" target="_blank" rel="noopener noreferrer">GitHub Discussions</a></li>
           <li><a href="https://github.com/orgs/Atelier-Official/discussions/1" target="_blank" rel="noopener noreferrer">开张公告</a></li>
@@ -1871,7 +1871,7 @@ main, .site-footer { position: relative; z-index: 1; }
       </div>
 
       <div class="footer-col">
-        <h4>ATELIER NETWORK</h4>
+        <h3>ATELIER NETWORK</h3>
         <ul>
           <li><a href="https://github.com/Atelier-Official" target="_blank" rel="noopener noreferrer">GitHub 组织</a></li>
           <li><a href="https://github.com/Kaesong-Nan" target="_blank" rel="noopener noreferrer">主理人 Kaesong-Nan</a></li>
