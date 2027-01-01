@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Atelier-Official · 异世界工坊 官网分享封面">
+  <defs>
+    <radialGradient id="bg" cx="0.78" cy="0.18" r="0.95">
+      <stop offset="0" stop-color="#3a1812"/>
+      <stop offset="0.45" stop-color="#1a0d0a"/>
+      <stop offset="1" stop-color="#0b0706"/>
+    </radialGradient>
+    <radialGradient id="warm" cx="0.82" cy="0.1" r="0.55">
+      <stop offset="0" stop-color="#c65a32" stop-opacity="0.42"/>
+      <stop offset="1" stop-color="#c65a32" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="crimsonGlow" cx="0.05" cy="0.6" r="0.55">
+      <stop offset="0" stop-color="#7a1f17" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#7a1f17" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="goldText" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff6da"/>
+      <stop offset="0.45" stop-color="#edc77f"/>
+      <stop offset="1" stop-color="#b9823b"/>
+    </linearGradient>
+    <linearGradient id="goldLine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#e8c37a" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#e8c37a" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="medalA" cx="0.5" cy="0.45" r="0.62">
+      <stop offset="0" stop-color="#5a2418"/>
+      <stop offset="0.75" stop-color="#2a120e"/>
+      <stop offset="1" stop-color="#190b09"/>
+    </radialGradient>
+    <linearGradient id="fanA" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f9e6ba"/>
+      <stop offset="0.55" stop-color="#e9b56f"/>
+      <stop offset="1" stop-color="#b8422e"/>
+    </linearGradient>
+    <pattern id="dots" width="38" height="38" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.1" fill="#e8c37a" opacity="0.26"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#warm)"/>
+  <rect width="1200" height="630" fill="url(#crimsonGlow)"/>
+  <rect width="1200" height="630" fill="url(#dots)" opacity="0.55"/>
+
+  <!-- 边框与角饰 -->
+  <rect x="30" y="30" width="1140" height="570" rx="4" fill="none" stroke="#e8c37a" stroke-opacity="0.3" stroke-width="1.5"/>
+  <path d="M30 78 V30 H78 M1122 30 H1170 V78 M30 552 V600 H78 M1122 600 H1170 V552" fill="none" stroke="#e8c37a" stroke-opacity="0.85" stroke-width="3"/>
+
+  <!-- 左侧品牌文案 -->
+  <line x1="90" y1="116" x2="136" y2="116" stroke="#e8c37a" stroke-width="2"/>
+  <text x="154" y="123" font-family="'Noto Sans SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="19" letter-spacing="3" fill="#e8c37a">MINECRAFT SERVER STUDIO · 异世界工坊</text>
+
+  <text x="84" y="262" font-family="Georgia,'Times New Roman',serif" font-size="122" font-weight="700" letter-spacing="6" fill="url(#goldText)">ATELIER</text>
+  <text x="90" y="334" font-family="Georgia,'Times New Roman',serif" font-size="56" font-weight="700" letter-spacing="21" fill="#f4dcc0">OFFICIAL</text>
+
+  <line x1="90" y1="365" x2="580" y2="365" stroke="url(#goldLine)" stroke-width="1.5"/>
+
+  <text x="90" y="428" font-family="'Noto Serif SC','Noto Serif CJK SC','Source Han Serif SC','SimSun',serif" font-size="50" font-weight="700" letter-spacing="7" fill="#f8efdf">异世界工坊</text>
+  <text x="92" y="484" font-family="'Noto Sans SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="24" letter-spacing="1.5" fill="#cbb08f">把中二幻想，写成能跑的玩法系统。</text>
+
+  <text x="92" y="544" font-family="'Noto Sans SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="16" font-weight="500" letter-spacing="2.2" fill="#e8c37a" opacity="0.92">AETHERIS · OCTANT · VEYRA · SCORIA · GESTALT</text>
+  <text x="92" y="594" font-family="'Courier New',Consolas,monospace" font-size="18" letter-spacing="1.8" fill="#93755c">atelier-official.github.io</text>
+
+  <!-- 右侧折扇徽记 -->
+  <g transform="translate(948 306)">
+    <circle r="236" fill="none" stroke="#e8c37a" stroke-opacity="0.24" stroke-width="1.5" stroke-dasharray="3 11"/>
+    <circle r="218" fill="none" stroke="#e8c37a" stroke-opacity="0.45" stroke-width="1.2"/>
+    <path d="M0 -252 l9 10 -9 10 -9 -10 z" fill="#e8c37a"/>
+    <path d="M0 222 l7 8 -7 8 -7 -8 z" fill="#e8c37a" opacity="0.8"/>
+
+    <g transform="scale(1.78) translate(-188 -170)">
+      <circle cx="188" cy="170" r="96" fill="url(#medalA)"/>
+      <circle cx="188" cy="170" r="80" fill="none" stroke="#e8c37a" stroke-opacity="0.2" stroke-width="1" stroke-dasharray="3 5"/>
+      <path d="M188 236 L115.3 194 A84 84 0 0 1 260.7 194 Z" fill="url(#fanA)"/>
+      <path d="M188 236 L128.6 176.6 M188 236 L146 163.3 M188 236 L166.3 154.9 M188 236 L188 152 M188 236 L209.7 154.9 M188 236 L230 163.3 M188 236 L247.4 176.6" stroke="#4a1711" stroke-opacity="0.55" stroke-width="1.4"/>
+      <path d="M149.9 214 A44 44 0 0 1 226.1 214" fill="none" stroke="#7a2118" stroke-opacity="0.5" stroke-width="1.4"/>
+      <circle cx="188" cy="236" r="7" fill="#f3d08a" stroke="#8c2a1e" stroke-width="1.5"/>
+      <path d="M188 243 v9" stroke="#e8c37a" stroke-width="2"/>
+      <circle cx="188" cy="255" r="3.5" fill="#d2553b" stroke="#e8c37a" stroke-width="1"/>
+      <circle cx="188" cy="170" r="96" fill="none" stroke="url(#goldText)" stroke-width="4"/>
+      <circle cx="188" cy="170" r="89" fill="none" stroke="#fff5dd" stroke-opacity="0.14" stroke-width="1"/>
+      <path d="M188 44 l8 9 -8 9 -8 -9 z" fill="#e8c37a"/>
+      <path d="M188 278 l6 7 -6 7 -6 -7 z" fill="#e8c37a" opacity="0.85"/>
+    </g>
+  </g>
+
+  <!-- 星屑 -->
+  <g fill="#f6dc9e">
+    <circle cx="704" cy="102" r="2.2" opacity="0.55"/>
+    <circle cx="1132" cy="124" r="2" opacity="0.45"/>
+    <circle cx="1126" cy="512" r="2.3" opacity="0.5"/>
+    <circle cx="720" cy="540" r="1.9" opacity="0.4"/>
+    <circle cx="1090" cy="570" r="1.7" opacity="0.35"/>
+  </g>
+</svg>
