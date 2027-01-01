@@ -23,6 +23,7 @@ REQUIRED_FILES = (
     "index.html",
     "404.html",
     "README.md",
+    "LICENSE",
     "robots.txt",
     "sitemap.xml",
     ".nojekyll",
@@ -207,6 +208,18 @@ def main() -> int:
             errors.append(f"index.html: meta {key} should be {value!r}, got {index.meta.get(key)!r}")
     if "canonical" not in html_index or f'<link rel="canonical" href="{SITE}"' not in html_index:
         errors.append("index.html: missing canonical link")
+
+    for section_id, item_marker, minimum, label in (
+        ("journal", 'class="journal-item', 3, "journal entries"),
+        ("faq", 'class="faq-item', 6, "FAQ items"),
+    ):
+        if f'id="{section_id}"' not in html_index:
+            errors.append(f'index.html: missing section id="{section_id}"')
+        if html_index.count(item_marker) < minimum:
+            errors.append(f"index.html: expected at least {minimum} {label}")
+    for anchor in ("#journal", "#faq"):
+        if f'href="{anchor}"' not in html_index:
+            errors.append(f"index.html: missing navigation link {anchor}")
 
     if not index.jsonld:
         errors.append("index.html: missing JSON-LD structured data")
